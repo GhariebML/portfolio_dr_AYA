@@ -150,7 +150,7 @@ export function ResearchAnalytics({
         <div
           role="tablist"
           aria-label={t.title}
-          className="no-print inline-flex shrink-0 flex-wrap sm:flex-nowrap items-center gap-1 self-start rounded-lg bg-[#EEF2F8] dark:bg-[#060A14] p-1 xl:self-auto"
+          className="no-print inline-flex max-w-full overflow-x-auto no-scrollbar shrink-0 flex-nowrap items-center gap-1 self-start rounded-lg bg-[#EEF2F8] dark:bg-[#060A14] p-1 xl:self-auto"
         >
           {(
             [

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Assoc. Prof. Aya Hossam · Clinical AI, Research &amp; Academic Leadership</title>
     <meta
       name="description"
@@ -20,8 +20,26 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Assoc. Prof. Aya Hossam · Clinical AI &amp; Academic Leadership" />
     <meta name="twitter:image" content="/media/headshot.jpg" />
-    <meta name="theme-color" content="#F7F8FC" />
+    <meta name="theme-color" content="#060A14" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var savedTheme = window.localStorage.getItem('aya-portfolio-theme-v2');
+          var isDark = savedTheme ? savedTheme === 'dark' : true;
+          document.documentElement.classList.toggle('dark', isDark);
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', isDark ? '#060A14' : '#F7F8FC');
+
+          var savedLang = window.localStorage.getItem('aya-portfolio-lang-v2');
+          var lang = savedLang === 'ar' ? 'ar' : 'en';
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -79,7 +97,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#F7F8FC] text-[#0F172A] antialiased selection:bg-[#0D9488]/20 selection:text-[#0A192F]">
+  <body class="bg-[#F7F8FC] dark:bg-[#060A14] text-[#0F172A] dark:text-[#F1F5F9] antialiased overflow-x-hidden selection:bg-[#0D9488]/20 selection:text-[#0A192F] dark:selection:bg-[#2DD4BF]/25 dark:selection:text-[#F1F5F9]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

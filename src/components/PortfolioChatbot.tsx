@@ -327,13 +327,13 @@ export function PortfolioChatbot({ lang, currentPath, onNavigate }: PortfolioCha
 
   const handleRouteClick = (path: RoutePath) => {
     onNavigate(path);
-    if (window.innerWidth < 768) {
+    if (window.innerWidth < 1024) {
       setIsOpen(false);
     }
   };
 
   return (
-    <div className="no-print fixed bottom-20 end-4 z-40 md:bottom-6 md:end-6">
+    <div className="no-print fixed bottom-22 end-3.5 z-40 lg:bottom-6 lg:end-6">
       <AnimatePresence mode="wait" initial={false}>
         {!isOpen ? (
           <motion.button
@@ -367,7 +367,7 @@ export function PortfolioChatbot({ lang, currentPath, onNavigate }: PortfolioCha
             role="dialog"
             aria-modal="false"
             aria-labelledby="portfolio-chatbot-title"
-            className="flex flex-col overflow-hidden rounded-2xl border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] shadow-[0_24px_60px_-20px_rgba(14,35,64,0.5)] w-[calc(100vw-2rem)] max-w-[410px] h-[min(72vh,580px)] md:h-[min(78vh,600px)]"
+            className="flex flex-col overflow-hidden rounded-2xl border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] shadow-[0_24px_60px_-20px_rgba(14,35,64,0.5)] w-[calc(100vw-1.75rem)] max-w-[410px] h-[min(68dvh,540px)] lg:h-[min(78dvh,600px)]"
           >
           {/* Oxford Navy Editorial Header */}
           <header className="flex items-center justify-between gap-3 border-b border-[#1E3A5F] bg-[#0A192F] px-4 py-3.5 text-[#F7F8FC]">
@@ -567,7 +567,7 @@ export function PortfolioChatbot({ lang, currentPath, onNavigate }: PortfolioCha
                 aria-label={t.placeholder}
                 maxLength={1000}
                 disabled={isLoading}
-                className="h-10 flex-1 rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] px-3 text-xs text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] dark:placeholder:text-slate-500 focus:border-[#0A192F] dark:focus:border-[#2DD4BF] focus:outline-none disabled:opacity-60"
+                className="h-10 flex-1 rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] px-3 text-base sm:text-xs text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] dark:placeholder:text-slate-500 focus:border-[#0A192F] dark:focus:border-[#2DD4BF] focus:outline-none disabled:opacity-60"
               />
               <button
                 type="submit"

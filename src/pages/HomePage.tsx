@@ -111,14 +111,14 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
   };
 
   return (
-    <div className="space-y-20">
+    <div className="space-y-12 sm:space-y-16 lg:space-y-20">
       {/* Architectural Split-Screen Monograph Hero */}
       <section aria-labelledby="hero-heading" className="relative">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-x-4 -inset-y-6 -z-10 rounded-3xl aurora-hero-mesh architectural-grid-bg opacity-90 [mask-image:radial-gradient(ellipse_at_center,black_58%,transparent_96%)]"
         />
-        <StaggerContainer className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-stretch">
+        <StaggerContainer className="grid grid-cols-1 gap-9 lg:gap-12 lg:grid-cols-12 lg:items-stretch">
           {/* Left/Start Column: High-Authority Editorial Typography */}
           <div className="lg:col-span-7 flex flex-col justify-center">
             <StaggerItem>
@@ -180,12 +180,12 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
               </div>
             </div>
 
-            {/* Complete Verified Academic Identifiers Bar — All 7 Profiles + Institutional Email */}
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+            {/* Complete Verified Academic Identifiers Bar — Touch-Swipe Rail on Mobile, Wrapped Grid on sm+ */}
+            <div className="mt-4 -mx-1 px-1 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible sm:pb-0 text-xs">
               <a
                 href={`mailto:${PROFILE.email}`}
                 dir="ltr"
-                className="inline-flex items-center rounded-md border border-[#0D9488]/30 dark:border-[#2DD4BF]/35 bg-[#0D9488]/8 dark:bg-[#2DD4BF]/10 px-2.5 py-1 font-mono-data font-semibold text-[#0A192F] dark:text-[#2DD4BF] hover:bg-[#0D9488] hover:text-white dark:hover:bg-[#2DD4BF] dark:hover:text-[#060A14] transition-colors"
+                className="inline-flex shrink-0 items-center rounded-md border border-[#0D9488]/30 dark:border-[#2DD4BF]/35 bg-[#0D9488]/8 dark:bg-[#2DD4BF]/10 px-2.5 py-1.5 sm:py-1 font-mono-data font-semibold text-[#0A192F] dark:text-[#2DD4BF] hover:bg-[#0D9488] hover:text-white dark:hover:bg-[#2DD4BF] dark:hover:text-[#060A14] transition-colors"
               >
                 {PROFILE.email}
               </a>
@@ -195,7 +195,7 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF]/80 dark:bg-[#0D1526]/80 px-2.5 py-1 font-medium text-[#334155] dark:text-slate-300 hover:border-[#0D9488] hover:text-[#0A192F] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] transition-colors"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF]/80 dark:bg-[#0D1526]/80 px-2.5 py-1.5 sm:py-1 font-medium text-[#334155] dark:text-slate-300 hover:border-[#0D9488] hover:text-[#0A192F] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] transition-colors"
                 >
                   <span>{item.name}</span>
                   <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
@@ -203,11 +203,11 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
               ))}
             </div>
 
-            {/* Focused 2-CTA Hierarchy with Magnetic Physics & Shimmer */}
-            <StaggerItem className="no-print mt-8 flex flex-wrap items-center gap-3.5">
+            {/* Focused 2-CTA Hierarchy with Magnetic Physics & Mobile Full-Touch Width */}
+            <StaggerItem className="no-print mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <MagneticButton
                 onClick={() => onNavigate('/research')}
-                className="cta-shimmer group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0A192F] to-[#0F354A] dark:from-[#2DD4BF] dark:to-[#5EEAD4] px-6 py-3 text-sm font-semibold text-[#FFFFFF] dark:text-[#060A14] whitespace-nowrap shadow-[0_12px_28px_-10px_rgba(10,25,47,0.5)] dark:shadow-[0_12px_28px_-10px_rgba(45,212,191,0.35)] cursor-pointer"
+                className="cta-shimmer group inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0A192F] to-[#0F354A] dark:from-[#2DD4BF] dark:to-[#5EEAD4] px-6 py-3 text-sm font-semibold text-[#FFFFFF] dark:text-[#060A14] whitespace-nowrap shadow-[0_12px_28px_-10px_rgba(10,25,47,0.5)] dark:shadow-[0_12px_28px_-10px_rgba(45,212,191,0.35)] cursor-pointer"
               >
                 <span>{t.primaryCta}</span>
                 <DirectionalArrow
@@ -220,7 +220,7 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
               <MagneticButton
                 onClick={() => onNavigate('/collaborate')}
                 strength={0.16}
-                className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] dark:border-[#243652] glass-surface px-6 py-3 text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap transition-colors duration-150 hover:border-[#0D9488] hover:text-[#0D9488] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] cursor-pointer"
+                className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#CBD5E1] dark:border-[#243652] glass-surface px-6 py-3 text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap transition-colors duration-150 hover:border-[#0D9488] hover:text-[#0D9488] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] cursor-pointer"
               >
                 <span>{t.secondaryCta}</span>
               </MagneticButton>
@@ -620,7 +620,7 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
           </span>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {t.chapters.map((chap) => (
             <SpotlightCard
               key={chap.path}

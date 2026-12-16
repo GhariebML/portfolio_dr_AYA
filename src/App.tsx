@@ -44,7 +44,7 @@ export default function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [lang, setLang] = useState<Language>(() => {
     try {
-      const saved = window.localStorage.getItem('aya-portfolio-lang');
+      const saved = window.localStorage.getItem('aya-portfolio-lang-v2');
       return saved === 'ar' ? 'ar' : 'en';
     } catch {
       return 'en';
@@ -52,17 +52,22 @@ export default function App() {
   });
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
-      return window.localStorage.getItem('aya-portfolio-theme') === 'dark';
+      const saved = window.localStorage.getItem('aya-portfolio-theme-v2');
+      return saved ? saved === 'dark' : true;
     } catch {
-      return false;
+      return true;
     }
   });
 
-  // Sync light/dark theme class on <html>
+  // Sync light/dark theme class & mobile browser theme-color on <html>
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isDark ? '#060A14' : '#F7F8FC');
+    }
     try {
-      window.localStorage.setItem('aya-portfolio-theme', isDark ? 'dark' : 'light');
+      window.localStorage.setItem('aya-portfolio-theme-v2', isDark ? 'dark' : 'light');
     } catch {
       // Ignore storage restrictions
     }
@@ -73,7 +78,7 @@ export default function App() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     try {
-      window.localStorage.setItem('aya-portfolio-lang', lang);
+      window.localStorage.setItem('aya-portfolio-lang-v2', lang);
     } catch {
       // Ignore storage restrictions
     }
@@ -149,7 +154,7 @@ export default function App() {
 
   return (
     <ToastProvider>
-      <div className="relative min-h-screen flex flex-col bg-[#F7F8FC] dark:bg-[#060A14] text-[#0F172A] dark:text-[#F1F5F9] transition-colors pb-16 md:pb-0">
+      <div className="relative min-h-screen flex flex-col bg-[#F7F8FC] dark:bg-[#060A14] text-[#0F172A] dark:text-[#F1F5F9] transition-colors pb-20 lg:pb-0">
         <AmbientAuroraBackground />
 
         <a href="#main-content" className="skip-link no-print">
@@ -170,7 +175,7 @@ export default function App() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-[1160px] flex-1 px-5 pt-7 pb-12 md:px-8 md:pt-10 md:pb-16 focus:outline-none"
+        className="mx-auto w-full max-w-[1160px] flex-1 px-4 pt-5 pb-10 sm:px-6 sm:pt-7 md:px-8 lg:pt-10 lg:pb-16 focus:outline-none"
       >
         <AnimatePresence mode="wait">
           <PageTransition routeKey={`${rawPath}-${lang}`}>

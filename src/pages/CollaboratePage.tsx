@@ -198,7 +198,7 @@ export function CollaboratePage({ lang }: CollaboratePageProps) {
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
                     placeholder={composer.namePlaceholder}
-                    className="mt-1.5 w-full rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#0A192F] dark:focus:border-[#2DD4BF] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] px-3 py-2 text-base sm:text-xs text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#0A192F] dark:focus:border-[#2DD4BF] focus:outline-none"
                   />
                 </label>
 
@@ -211,7 +211,7 @@ export function CollaboratePage({ lang }: CollaboratePageProps) {
                     value={senderOrg}
                     onChange={(e) => setSenderOrg(e.target.value)}
                     placeholder={composer.orgPlaceholder}
-                    className="mt-1.5 w-full rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] px-3 py-2 text-xs text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#0A192F] dark:focus:border-[#2DD4BF] focus:outline-none"
+                    className="mt-1.5 w-full rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] px-3 py-2 text-base sm:text-xs text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#0A192F] dark:focus:border-[#2DD4BF] focus:outline-none"
                   />
                 </label>
               </div>
@@ -225,7 +225,7 @@ export function CollaboratePage({ lang }: CollaboratePageProps) {
                   value={senderNotes}
                   onChange={(e) => setSenderNotes(e.target.value)}
                   placeholder={composer.notesPlaceholder}
-                  className="mt-1.5 w-full resize-none rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] px-3 py-2 text-xs leading-relaxed text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#0A192F] dark:focus:border-[#2DD4BF] focus:outline-none"
+                  className="mt-1.5 w-full resize-none rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] px-3 py-2 text-base sm:text-xs leading-relaxed text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#0A192F] dark:focus:border-[#2DD4BF] focus:outline-none"
                 />
               </label>
             </div>

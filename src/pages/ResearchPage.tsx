@@ -449,13 +449,13 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
           </span>
         </div>
 
-        {/* Filter, Sort & Search Bar */}
-        <div className="no-print mt-6 space-y-3 rounded-lg border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF] dark:bg-[#0D1526] p-4 sm:p-5">
-          <div className="flex flex-wrap items-center gap-1.5">
+        {/* Filter, Sort & Search Bar — Touch-Swipe Rails on Mobile */}
+        <div className="no-print mt-6 space-y-3 rounded-xl border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF] dark:bg-[#0D1526] p-3.5 sm:p-5">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
             <button
               type="button"
               onClick={() => setSelectedTheme(-1)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 selectedTheme < 0
                   ? 'bg-[#0A192F] dark:bg-[#F1F5F9] text-[#FFFFFF] dark:text-[#060A14]'
                   : 'bg-[#EEF2F8] dark:bg-[#192536] text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
@@ -471,7 +471,7 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
                   key={theme.id}
                   type="button"
                   onClick={() => setSelectedTheme(active ? -1 : theme.id)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`shrink-0 rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#0A192F] dark:bg-[#2DD4BF] text-[#FFFFFF] dark:text-[#060A14]'
                       : 'bg-[#EEF2F8] dark:bg-[#192536] text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
@@ -484,8 +484,8 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-[#E8EEF7] dark:border-[#1B2A42] pt-3 xl:flex-row xl:items-center xl:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex flex-wrap items-center gap-1 rounded-md bg-[#EEF2F8] dark:bg-[#060A14] p-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
+              <div className="inline-flex max-w-full overflow-x-auto no-scrollbar items-center gap-1 rounded-md bg-[#EEF2F8] dark:bg-[#060A14] p-1">
                 {(['all', '2025-2026', '2023-2024', '2021-2022', '2015-2020'] as const).map(
                   (era) => (
                     <button
@@ -495,7 +495,7 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
                         setSelectedYear(null);
                         setEraFilter(era);
                       }}
-                      className={`rounded px-2.5 py-1 font-mono-data text-xs whitespace-nowrap transition-colors cursor-pointer ${
+                      className={`shrink-0 rounded px-2.5 py-1 font-mono-data text-xs whitespace-nowrap transition-colors cursor-pointer ${
                         selectedYear === null && eraFilter === era
                           ? 'bg-[#FFFFFF] dark:bg-[#1B2A40] text-[#0F172A] dark:text-[#F1F5F9] shadow-xs font-medium'
                           : 'text-[#64748B] dark:text-slate-400 hover:text-[#0F172A]'
@@ -507,14 +507,14 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
                 )}
               </div>
 
-              <div className="inline-flex flex-wrap items-center gap-1 rounded-md bg-[#EEF2F8] dark:bg-[#060A14] p-1">
+              <div className="inline-flex max-w-full overflow-x-auto no-scrollbar items-center gap-1 rounded-md bg-[#EEF2F8] dark:bg-[#060A14] p-1">
                 {(['all', 'journal', 'conference', 'book_chapter', 'preprint'] as const).map(
                   (vt) => (
                     <button
                       key={vt}
                       type="button"
                       onClick={() => setVenueFilter(vt)}
-                      className={`rounded px-2.5 py-1 text-xs whitespace-nowrap transition-colors cursor-pointer ${
+                      className={`shrink-0 rounded px-2.5 py-1 text-xs whitespace-nowrap transition-colors cursor-pointer ${
                         venueFilter === vt
                           ? 'bg-[#FFFFFF] dark:bg-[#1B2A40] text-[#0F172A] dark:text-[#F1F5F9] shadow-xs font-medium'
                           : 'text-[#64748B] dark:text-slate-400 hover:text-[#0F172A]'
@@ -526,7 +526,7 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
                 )}
               </div>
 
-              <div className="inline-flex flex-wrap items-center gap-1 rounded-md bg-[#EEF2F8] dark:bg-[#060A14] p-1">
+              <div className="inline-flex max-w-full overflow-x-auto no-scrollbar items-center gap-1 rounded-md bg-[#EEF2F8] dark:bg-[#060A14] p-1">
                 {(
                   [
                     { id: 'all', label: t.allRoles },
@@ -538,7 +538,7 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
                     key={role.id}
                     type="button"
                     onClick={() => setRoleFilter(role.id)}
-                    className={`rounded px-2.5 py-1 text-xs whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`shrink-0 rounded px-2.5 py-1 text-xs whitespace-nowrap transition-colors cursor-pointer ${
                       roleFilter === role.id
                         ? 'bg-[#FFFFFF] dark:bg-[#1B2A40] text-[#0F172A] dark:text-[#F1F5F9] shadow-xs font-medium'
                         : 'text-[#64748B] dark:text-slate-400 hover:text-[#0F172A]'
@@ -550,12 +550,12 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 xl:flex-nowrap">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 xl:flex-nowrap">
               {/* Sort Selector */}
               <div
                 role="group"
                 aria-label={t.sortLabel}
-                className="inline-flex items-center gap-1 rounded-md bg-[#EEF2F8] dark:bg-[#060A14] p-1"
+                className="inline-flex max-w-full overflow-x-auto no-scrollbar items-center gap-1 rounded-md bg-[#EEF2F8] dark:bg-[#060A14] p-1"
               >
                 {(
                   [
@@ -568,7 +568,7 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
                     key={opt.id}
                     type="button"
                     onClick={() => setSortBy(opt.id)}
-                    className={`rounded px-2.5 py-1 text-xs whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`flex-1 sm:flex-initial shrink-0 rounded px-2.5 py-1 text-xs whitespace-nowrap transition-colors cursor-pointer ${
                       sortBy === opt.id
                         ? 'bg-[#FFFFFF] dark:bg-[#1B2A40] text-[#0A192F] dark:text-[#2DD4BF] shadow-xs font-semibold'
                         : 'text-[#64748B] dark:text-slate-400 hover:text-[#0F172A]'
@@ -579,7 +579,7 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
                 ))}
               </div>
 
-              {/* Search Input */}
+              {/* Search Input (16px on mobile prevents iOS Safari forced viewport zoom) */}
               <div className="relative w-full sm:w-60">
                 <Search
                   className="pointer-events-none absolute start-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]"
@@ -591,7 +591,7 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t.searchPlaceholder}
                   aria-label={t.searchPlaceholder}
-                  className="w-full rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] py-1.5 ps-8 pe-7 text-xs text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#0A192F] dark:focus:border-[#2DD4BF] focus:outline-none"
+                  className="w-full rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] py-2 sm:py-1.5 ps-8 pe-7 text-base sm:text-xs text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] focus:border-[#0A192F] dark:focus:border-[#2DD4BF] focus:outline-none"
                 />
                 {query && (
                   <button

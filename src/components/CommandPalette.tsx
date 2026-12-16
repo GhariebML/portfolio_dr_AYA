@@ -260,7 +260,7 @@ export function CommandPalette({
           role="dialog"
           aria-modal="true"
           aria-label={t.placeholder}
-          className="no-print fixed inset-0 z-50 flex items-start justify-center bg-[#061021]/60 px-4 pt-[10vh] backdrop-blur-sm"
+          className="no-print fixed inset-0 z-50 flex items-start justify-center bg-[#061021]/60 px-3 sm:px-4 pt-[6dvh] sm:pt-[10dvh] backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) onClose();
           }}
@@ -281,7 +281,7 @@ export function CommandPalette({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.placeholder}
-            className="w-full bg-transparent text-sm text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] dark:placeholder:text-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-base sm:text-sm text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#64748B] dark:placeholder:text-slate-400 focus:outline-none"
           />
           <button
             type="button"
@@ -294,7 +294,7 @@ export function CommandPalette({
         </div>
 
         {/* Results */}
-        <div className="max-h-[58vh] overflow-y-auto p-2.5">
+        <div className="max-h-[56dvh] overflow-y-auto p-2.5">
           {filtered.length === 0 ? (
             <p className="py-10 text-center text-sm text-[#64748B] dark:text-slate-400">
               {t.empty}

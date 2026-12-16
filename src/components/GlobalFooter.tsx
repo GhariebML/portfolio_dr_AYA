@@ -22,8 +22,8 @@ export function GlobalFooter({
   const profiles = getLocalizedProfiles(lang);
 
   return (
-    <footer className="mt-24 border-t border-[#DCE3EF] dark:border-[#1B2A42] bg-[#EEF2F8]/80 dark:bg-[#09101E]">
-      <div className="mx-auto max-w-[1160px] px-5 py-14 md:px-8">
+    <footer className="mt-16 sm:mt-24 border-t border-[#DCE3EF] dark:border-[#1B2A42] bg-[#EEF2F8]/80 dark:bg-[#09101E]">
+      <div className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 sm:py-14 md:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Institutional Identity — 100% Active Language */}
           <div className="md:col-span-5">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import type { MediaPhoto } from '../data/portfolioData';
 import { TRANSLATIONS, type Language } from '../data/translations';
@@ -212,6 +212,7 @@ interface LightboxModalProps {
 
 export function LightboxModal({ lang, state, onChangeIndex, onClose }: LightboxModalProps) {
   const t = TRANSLATIONS[lang].lightbox;
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     if (!state) return;
@@ -244,17 +245,38 @@ export function LightboxModal({ lang, state, onChangeIndex, onClose }: LightboxM
   const total = state.photos.length;
   const hasMultiple = total > 1;
 
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!hasMultiple) return;
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!hasMultiple || touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const deltaX = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(deltaX) < 42) return;
+
+    if (deltaX < 0) {
+      onChangeIndex(lang === 'ar' ? (state.index - 1 + total) % total : (state.index + 1) % total);
+    } else {
+      onChangeIndex(lang === 'ar' ? (state.index + 1) % total : (state.index - 1 + total) % total);
+    }
+  };
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={photo.alt}
       onClick={onClose}
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#060B12]/92 p-4 sm:p-8 backdrop-blur-sm"
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#060B12]/92 p-3 sm:p-8 backdrop-blur-sm"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="animate-monograph-enter relative max-h-[92vh] max-w-5xl w-full overflow-hidden rounded-xl border border-[#1B2A42] bg-[#060A14] shadow-2xl"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="animate-monograph-enter relative max-h-[90dvh] max-w-5xl w-full overflow-hidden rounded-xl border border-[#1B2A42] bg-[#060A14] shadow-2xl"
       >
         <div className="flex items-center justify-between border-b border-[#1B2A42] px-5 py-3 text-xs text-slate-400">
           <span className="font-mono-data text-[#2DD4BF]">
@@ -277,7 +299,7 @@ export function LightboxModal({ lang, state, onChangeIndex, onClose }: LightboxM
             src={photo.src}
             alt={photo.alt}
             referrerPolicy="no-referrer"
-            className="max-h-[74vh] w-full object-contain"
+            className="max-h-[70dvh] sm:max-h-[74dvh] w-full object-contain select-none"
           />
 
           {hasMultiple && (
