@@ -153,7 +153,7 @@ export function EditorialBentoGallery({
   onOpenGallery,
 }: EditorialBentoGalleryProps) {
   if (photos.length === 0) return null;
-  const figPrefix = lang === 'ar' ? 'لوحة' : 'Fig.';
+  const figPrefix = lang === 'ar' ? 'صورة' : 'Fig.';
 
   if (photos.length === 2) {
     const firstOrientation = resolvePhotoOrientation(photos[0]);

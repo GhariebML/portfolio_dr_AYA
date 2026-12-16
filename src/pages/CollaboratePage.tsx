@@ -88,7 +88,7 @@ export function CollaboratePage({ lang }: CollaboratePageProps) {
         <p className="font-mono-data text-[11px] font-semibold tracking-wider text-[#0D9488] dark:text-[#2DD4BF]">
           {t.kicker}
         </p>
-        <h1 className="font-editorial text-balance mt-3 text-4xl font-semibold text-[#0F172A] dark:text-[#F1F5F9] sm:text-5xl leading-[1.15] rtl:leading-[1.3]">
+        <h1 className="font-editorial text-gradient-signature text-balance mt-3 pb-1 text-4xl font-semibold sm:text-5xl leading-[1.15] rtl:text-[clamp(1.9rem,3.3vw,2.8rem)] rtl:leading-[1.46]">
           {t.headline}
         </h1>
         <p className="mt-4 text-[15.5px] leading-[1.85] text-[#334155] dark:text-slate-300">

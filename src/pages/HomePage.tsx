@@ -147,7 +147,7 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
                 id="hero-heading"
                 className={`font-editorial text-gradient-signature text-balance mt-4 pb-1 font-semibold tracking-tight ${
                   isRtl
-                    ? 'text-[clamp(2rem,3.8vw,3.15rem)] leading-[1.35]'
+                    ? 'text-[clamp(1.85rem,3.35vw,2.85rem)] leading-[1.46]'
                     : 'text-[clamp(2.4rem,4.5vw,3.65rem)] leading-[1.1]'
                 }`}
               >
@@ -463,7 +463,7 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
               <EditorialFigure
                 key={photo.src}
                 photo={photo}
-                figureNumber={lang === 'ar' ? `لوحة 0${idx + 1}` : `Fig. 0${idx + 1}`}
+                figureNumber={lang === 'ar' ? `صورة 0${idx + 1}` : `Fig. 0${idx + 1}`}
                 aspectClass="aspect-[4/4]"
                 priority={idx < 2}
                 onClick={() => onOpenGallery(featuredPhotos, idx)}
