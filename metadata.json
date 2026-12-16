@@ -1,0 +1,8 @@
+{
+  "name": "Remix Academic Portfolio Audit — ayahossam.pages.dev",
+  "description": "Bilingual interactive executive audit report and improvement roadmap evaluating Assoc. Prof. Aya Hossam\u0027s portfolio (ayahossam.pages.dev) for international universities, research grant committees, and global conferences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

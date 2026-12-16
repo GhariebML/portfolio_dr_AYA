@@ -1,0 +1,405 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --paper-ivory: #F7F8FC;
+    --paper-limestone: #EEF2F8;
+    --paper-white: #FFFFFF;
+    --ink-charcoal: #0F172A;
+    --ink-graphite: #334155;
+    --ink-stone: #64748B;
+    --hairline: #DCE3EF;
+    --hairline-soft: #E8EEF7;
+    --oxford-navy: #0A192F;
+    --oxford-deep: #061021;
+    --clinical-teal: #0D9488;
+    --clinical-teal-bright: #2DD4BF;
+    --bronze-gold: #B8863B;
+    --champagne-gold: #E5C17B;
+    --forest-verified: #0F766E;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--paper-ivory);
+    color: var(--ink-charcoal);
+  }
+
+  html[lang="ar"] {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+
+  html.dark {
+    background-color: #060A14;
+    color: #F1F5F9;
+  }
+
+  html.dark body {
+    letter-spacing: 0.008em;
+  }
+
+  html[lang="ar"].dark body {
+    letter-spacing: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0D9488;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #2DD4BF;
+  }
+}
+
+/* Script-aware Editorial Display Typography (Playfair Display for EN, Cairo for AR) */
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+html[lang="ar"] .font-editorial {
+  font-family: 'Cairo', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.28;
+}
+
+/* Explicit Arabic class */
+.font-arabic {
+  font-family: 'Cairo', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+/* Tabular Monospace for Scholarly Identifiers, Years & Citation Counts */
+.font-mono-data {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+html[lang="ar"] .font-mono-data {
+  font-family: 'Cairo', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Archival Editorial Drop Cap (Latin LTR only — preserves Arabic cursive ligatures) */
+html[lang="en"] .editorial-dropcap::first-letter {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.6rem;
+  font-weight: 600;
+  line-height: 0.8;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.25rem;
+  color: #0E2340;
+}
+
+html[lang="en"].dark .editorial-dropcap::first-letter {
+  color: #D6AE68;
+}
+
+/* Oxford Press Archival Double Rule (Sapphire -> Clinical Teal -> Champagne Gold) */
+.oxford-double-rule {
+  height: 2px;
+  background: linear-gradient(90deg, #0A192F 0%, #0D9488 55%, #B8863B 100%);
+  position: relative;
+}
+
+.oxford-double-rule::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #DCE3EF;
+  margin-top: 4px;
+}
+
+.dark .oxford-double-rule {
+  background: linear-gradient(90deg, #2DD4BF 0%, #E5C17B 65%, rgba(229, 193, 123, 0.2) 100%);
+}
+
+.dark .oxford-double-rule::after {
+  background: rgba(148, 163, 184, 0.16);
+}
+
+/* Subtle Architectural Paper Elevation (single-level) */
+.archival-plate {
+  box-shadow: 0 20px 46px -26px rgba(10, 25, 47, 0.22);
+}
+
+.dark .archival-plate {
+  box-shadow: 0 24px 54px -26px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Architectural Blueprint Grid & Aurora Sovereign Clinical AI Glow */
+.architectural-grid-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(13, 148, 136, 0.16) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.dark .architectural-grid-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(45, 212, 191, 0.14) 1px, transparent 0);
+}
+
+.hero-ambient-glow,
+.aurora-hero-mesh {
+  background:
+    radial-gradient(58% 54% at 84% 16%, rgba(13, 148, 136, 0.16) 0%, transparent 68%),
+    radial-gradient(48% 46% at 16% 18%, rgba(184, 134, 59, 0.13) 0%, transparent 65%),
+    radial-gradient(50% 48% at 50% 90%, rgba(10, 25, 47, 0.07) 0%, transparent 72%);
+}
+
+.dark .hero-ambient-glow,
+.dark .aurora-hero-mesh {
+  background:
+    radial-gradient(56% 52% at 84% 16%, rgba(45, 212, 191, 0.16) 0%, transparent 68%),
+    radial-gradient(46% 44% at 14% 20%, rgba(229, 193, 123, 0.13) 0%, transparent 65%),
+    radial-gradient(54% 48% at 52% 90%, rgba(14, 116, 144, 0.12) 0%, transparent 72%);
+}
+
+/* Signature Editorial Gradient Text */
+.text-gradient-signature {
+  background: linear-gradient(125deg, #0A192F 0%, #0F4C5C 52%, #0D9488 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-gradient-signature {
+  background: linear-gradient(125deg, #F8FAFC 0%, #5EEAD4 54%, #E5C17B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Signature Aurora Executive Band (Sapphire -> Deep Clinical Teal) */
+.aurora-executive-band {
+  background: linear-gradient(135deg, #071326 0%, #0A1F3C 52%, #0B353F 100%);
+}
+
+.dark .aurora-executive-band {
+  background: linear-gradient(135deg, #070E1D 0%, #0B1B34 52%, #0A2A34 100%);
+}
+
+/* Frosted Glass Surface */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .glass-surface {
+  background: rgba(13, 21, 38, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Cursor-Tracking Spotlight Card */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(13, 148, 136, 0.11),
+    rgba(184, 134, 59, 0.05) 45%,
+    transparent 75%
+  );
+}
+
+.dark .spotlight-card::before {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(45, 212, 191, 0.14),
+    rgba(229, 193, 123, 0.07) 45%,
+    transparent 75%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 42px -24px rgba(10, 25, 47, 0.25);
+}
+
+.dark .spotlight-card:hover {
+  box-shadow: 0 22px 48px -22px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(45, 212, 191, 0.22);
+}
+
+/* Elevated Interactive Editorial Card */
+.card-elevated {
+  position: relative;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease;
+}
+
+.card-elevated:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -24px rgba(10, 25, 47, 0.24);
+}
+
+.dark .card-elevated:hover {
+  box-shadow: 0 22px 46px -22px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(45, 212, 191, 0.2);
+}
+
+/* Scroll-Triggered Reveal Choreography (GPU-composited only) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-item[data-reveal="left"] {
+  transform: translateX(-16px);
+}
+
+.reveal-item[data-reveal="right"] {
+  transform: translateX(16px);
+}
+
+.reveal-item[data-reveal="scale"] {
+  transform: scale(0.975) translateY(10px);
+}
+
+.reveal-item.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Refined Specular Clinical Teal Pulse */
+@keyframes subtle-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(13, 148, 136, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+  }
+}
+
+.pulse-gold-dot {
+  animation: subtle-pulse-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Toast Entrance Animation */
+@keyframes toast-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Compositor-only route & panel entrance */
+@keyframes monograph-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-monograph-enter {
+  animation: monograph-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  inset-inline-start: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: #0E2340;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  a {
+    color: #111827 !important;
+    text-decoration: none !important;
+  }
+  article,
+  section {
+    break-inside: avoid-page;
+  }
+}
