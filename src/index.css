@@ -22,13 +22,15 @@
 
   html {
     scroll-behavior: smooth;
-    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: var(--paper-ivory);
     color: var(--ink-charcoal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html[lang="ar"] {
-    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
   }
 
   html.dark {
@@ -55,33 +57,34 @@
   }
 }
 
-/* Script-aware Editorial Display Typography (Playfair Display for EN, Cairo for AR) */
+/* Script-aware Editorial Display Typography (Newsreader for EN, Readex Pro for AR) */
 .font-editorial {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
   font-feature-settings: "liga" 1, "kern" 1;
+  font-optical-sizing: auto;
 }
 
 html[lang="ar"] .font-editorial {
-  font-family: 'Cairo', system-ui, sans-serif;
-  font-weight: 700;
+  font-family: 'Readex Pro', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  font-weight: 600;
   letter-spacing: 0;
-  line-height: 1.28;
+  line-height: 1.38;
 }
 
 /* Explicit Arabic class */
 .font-arabic {
-  font-family: 'Cairo', system-ui, sans-serif;
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   letter-spacing: 0;
 }
 
 /* Tabular Monospace for Scholarly Identifiers, Years & Citation Counts */
 .font-mono-data {
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
 }
 
 html[lang="ar"] .font-mono-data {
-  font-family: 'Cairo', system-ui, sans-serif;
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
@@ -96,18 +99,18 @@ html[lang="ar"] .font-mono-data {
 
 /* Archival Editorial Drop Cap (Latin LTR only — preserves Arabic cursive ligatures) */
 html[lang="en"] .editorial-dropcap::first-letter {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Newsreader', Georgia, serif;
   font-size: 3.6rem;
   font-weight: 600;
-  line-height: 0.8;
+  line-height: 0.82;
   float: left;
   margin-right: 0.65rem;
-  margin-top: 0.25rem;
-  color: #0E2340;
+  margin-top: 0.22rem;
+  color: #0D9488;
 }
 
 html[lang="en"].dark .editorial-dropcap::first-letter {
-  color: #D6AE68;
+  color: #2DD4BF;
 }
 
 /* Oxford Press Archival Double Rule (Sapphire -> Clinical Teal -> Champagne Gold) */
@@ -273,27 +276,26 @@ html[lang="en"].dark .editorial-dropcap::first-letter {
   box-shadow: 0 22px 46px -22px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(45, 212, 191, 0.2);
 }
 
-/* Scroll-Triggered Reveal Choreography (GPU-composited only) */
+/* Scroll-Triggered Reveal Choreography (Never hides content at 0 opacity) */
 .reveal-item {
-  opacity: 0;
-  transform: translateY(16px);
+  opacity: 1;
+  transform: translateY(10px);
   transition:
-    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 .reveal-item[data-reveal="left"] {
-  transform: translateX(-16px);
+  transform: translateX(-10px);
 }
 
 .reveal-item[data-reveal="right"] {
-  transform: translateX(16px);
+  transform: translateX(10px);
 }
 
 .reveal-item[data-reveal="scale"] {
-  transform: scale(0.975) translateY(10px);
+  transform: scale(0.988) translateY(6px);
 }
 
 .reveal-item.is-revealed {

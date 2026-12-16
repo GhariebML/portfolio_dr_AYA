@@ -13,6 +13,7 @@ import {
 import type { RoutePath } from '../data/portfolioData';
 import { TRANSLATIONS, type Language } from '../data/translations';
 import type { RouteSuggestion } from '../utils/chatContext';
+import { answerFromVerifiedDossier } from '../utils/localPortfolioAgent';
 
 interface PortfolioChatbotProps {
   lang: Language;
@@ -228,8 +229,14 @@ export function PortfolioChatbot({ lang, currentPath, onNavigate }: PortfolioCha
       };
 
       if (!response.ok || !data.reply) {
-        setErrorMsg(data.error || t.errorFallback);
-        setLastFailedPrompt(trimmed);
+        const localFallback = answerFromVerifiedDossier(trimmed, lang, currentPath);
+        const assistantMsg: ChatMessage = {
+          id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          role: 'assistant',
+          text: localFallback.reply,
+          suggestedRoutes: localFallback.suggestedRoutes,
+        };
+        setMessages((prev) => [...prev, assistantMsg]);
         return;
       }
 
@@ -241,8 +248,14 @@ export function PortfolioChatbot({ lang, currentPath, onNavigate }: PortfolioCha
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } catch {
-      setErrorMsg(t.errorFallback);
-      setLastFailedPrompt(trimmed);
+      const localFallback = answerFromVerifiedDossier(trimmed, lang, currentPath);
+      const assistantMsg: ChatMessage = {
+        id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        role: 'assistant',
+        text: localFallback.reply,
+        suggestedRoutes: localFallback.suggestedRoutes,
+      };
+      setMessages((prev) => [...prev, assistantMsg]);
     } finally {
       setIsLoading(false);
     }

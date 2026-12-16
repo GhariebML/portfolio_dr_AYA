@@ -101,6 +101,7 @@ export interface MediaPhoto {
   alt: string;
   caption: string;
   date?: string;
+  orientation?: 'portrait' | 'landscape' | 'square';
 }
 
 export const PROFILE = {
@@ -1203,11 +1204,13 @@ export const PHOTO_GALLERIES: Record<string, MediaPhoto[]> = {
       src: '/media/podium-arab-league.jpg',
       alt: 'Assoc. Prof. Aya Hossam speaking at the Arab League podium during the Arab Conference on Energy and AI',
       caption: 'Speaking at the League of Arab States podium — Arab Conference on Energy and AI, Cairo, Nov 2026.',
+      orientation: 'portrait',
     },
     {
       src: '/media/phd-defense.jpg',
       alt: 'Assoc. Prof. Aya Hossam with her Ph.D. examination committee in 2019',
       caption: 'Ph.D. defense day with the examination committee — Shoubra Faculty of Engineering, 2019.',
+      orientation: 'landscape',
     },
   ],
   innovation: [
@@ -1215,16 +1218,19 @@ export const PHOTO_GALLERIES: Record<string, MediaPhoto[]> = {
       src: '/media/expo-winners.jpg',
       alt: 'Winning student team at Shoubra Tech-Expo 2026 with Assoc. Prof. Aya Hossam and university officials',
       caption: 'Awarding winning student teams at Shoubra Tech-Expo 2026 (7 July 2026).',
+      orientation: 'landscape',
     },
     {
       src: '/media/ibc-committee.jpg',
       alt: 'Assoc. Prof. Aya Hossam on stage with the Innovative Bridge Competition organizing committee',
       caption: 'With the Innovative Bridge Competition organizing committee — 18 teams from 11 universities.',
+      orientation: 'landscape',
     },
     {
       src: '/media/mepcon-group.jpg',
       alt: 'Assoc. Prof. Aya Hossam with the IEEE Benha University student branch volunteers at MEPCON 2024',
       caption: 'Organizing Committee, MEPCON 2024 (25th International Middle East Power Systems Conference, IEEE).',
+      orientation: 'landscape',
     },
   ],
   teaching: [
@@ -1232,16 +1238,19 @@ export const PHOTO_GALLERIES: Record<string, MediaPhoto[]> = {
       src: '/media/digilians-forum.jpg',
       alt: 'Digilians leadership team and partners at the Digital Pioneers Employment Forum 2026',
       caption: 'Digilians Employment Forum 2026 — in the presence of H.E. the Minister of Communications and IT.',
+      orientation: 'landscape',
     },
     {
       src: '/media/digilians-ict.jpg',
       alt: 'Assoc. Prof. Aya Hossam with the MCIT team at the Digilians diploma booth during the ICT Festival',
       caption: 'Presenting the Digilians Specialized Diploma with the MCIT team — ICT Festival, Nov 2026.',
+      orientation: 'portrait',
     },
     {
       src: '/media/digilians-badge.jpg',
       alt: 'Official Digilians Graduation Projects Evaluation badge naming Assoc. Prof. Aya Hossam as Track Leader',
       caption: 'Applied AI & Data Analytics Track Leader — Graduation Projects Evaluation, Heliopolis, Aug 2026.',
+      orientation: 'portrait',
     },
   ],
   recognition: [
@@ -1249,16 +1258,19 @@ export const PHOTO_GALLERIES: Record<string, MediaPhoto[]> = {
       src: '/media/dean-certificate.jpg',
       alt: 'Assoc. Prof. Aya Hossam receiving a certificate of appreciation from Dean Prof. Dr. Gamal Abdel Aziz',
       caption: 'Receiving the Certificate of Appreciation from Prof. Dr. Gamal Abdel Aziz, Dean — July 2025.',
+      orientation: 'landscape',
     },
     {
       src: '/media/expo-plaque.jpg',
       alt: 'Assoc. Prof. Aya Hossam receiving a commemorative plaque at Shoubra Tech-Expo 2026',
       caption: 'Honored with a commemorative recognition plaque at Shoubra Tech-Expo 2026.',
+      orientation: 'square',
     },
     {
       src: '/media/best-teacher.jpg',
       alt: 'Assoc. Prof. Aya Hossam with Prof. Dr. Hala Abdel Kader holding the Best Teacher in the Department award',
       caption: 'Best Teacher in the Department award, presented with Prof. Dr. Hala Abdel Kader.',
+      orientation: 'portrait',
     },
   ],
 };

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { GoogleGenAI } from '@google/genai';
 import { createServer as createViteServer } from 'vite';
 import { buildPortfolioSystemInstruction, suggestRelatedRoutes } from './src/utils/chatContext';
+import { answerFromVerifiedDossier } from './src/utils/localPortfolioAgent';
 import type { Language } from './src/data/translations';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -155,15 +156,11 @@ async function startServer() {
       return;
     }
 
+    const lastUserText = sanitized[sanitized.length - 1].text;
     const ai = getAiClient();
     if (!ai) {
-      res.status(503).json({
-        error:
-          lang === 'ar'
-            ? 'خدمة المساعد الذكي غير مهيأة حالياً على الخادم. يرجى المحاولة لاحقاً أو التواصل مباشرة عبر البريد الأكاديمي الرسمي.'
-            : 'The academic assistant service is not configured on the server right now. Please try again later or reach out via official academic email.',
-        code: 'SERVICE_UNAVAILABLE',
-      });
+      const localAnswer = answerFromVerifiedDossier(lastUserText, lang, currentRoute);
+      res.json(localAnswer);
       return;
     }
 
@@ -172,39 +169,18 @@ async function startServer() {
       const reply = interaction.output_text?.trim();
 
       if (!reply) {
-        res.status(502).json({
-          error:
-            lang === 'ar'
-              ? 'لم يتمكن المساعد من توليد رد واضح حالياً. يرجى إعادة صياغة السؤال.'
-              : 'The assistant could not generate a clear response right now. Please try rephrasing your question.',
-          code: 'EMPTY_RESPONSE',
-        });
+        const localAnswer = answerFromVerifiedDossier(lastUserText, lang, currentRoute);
+        res.json(localAnswer);
         return;
       }
 
-      const lastUserText = sanitized[sanitized.length - 1].text;
       const suggestedRoutes = suggestRelatedRoutes(`${lastUserText} ${reply}`, lang);
 
       res.json({ reply, suggestedRoutes });
     } catch (err) {
-      console.error('[portfolio-chat] Gemini API error:', err);
-      const status =
-        typeof (err as { status?: number })?.status === 'number'
-          ? (err as { status: number }).status
-          : 502;
-      const httpStatus = status === 429 ? 429 : status === 400 ? 400 : 502;
-
-      res.status(httpStatus).json({
-        error:
-          httpStatus === 429
-            ? lang === 'ar'
-              ? 'تجاوز المساعد الحد المؤقت للطلبات. يرجى الانتظار بضع لحظات ثم إعادة المحاولة.'
-              : 'The assistant is currently handling high demand. Please wait a moment and try again.'
-            : lang === 'ar'
-              ? 'تعذّر الاتصال بخدمة المساعد الأكاديمي مؤقتاً. يرجى المحاولة مجدداً.'
-              : 'Unable to reach the academic assistant service temporarily. Please try again.',
-        code: httpStatus === 429 ? 'RATE_LIMITED' : 'UPSTREAM_ERROR',
-      });
+      console.error('[portfolio-chat] Gemini API error, using verified dossier fallback:', err);
+      const localAnswer = answerFromVerifiedDossier(lastUserText, lang, currentRoute);
+      res.json(localAnswer);
     }
   });
 

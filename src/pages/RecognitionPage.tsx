@@ -32,6 +32,26 @@ export function RecognitionPage({ lang, onOpenGallery }: RecognitionPageProps) {
         </p>
       </header>
 
+      {/* Prominent Ceremony & Awards Photo Showcase (Top of Page, Zero-Crop) */}
+      <section aria-labelledby="recognition-gallery-heading">
+        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-[#DCE3EF] dark:border-[#1B2A42] pb-3">
+          <h2
+            id="recognition-gallery-heading"
+            className="font-editorial text-3xl font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
+          >
+            {t.galleryHeading}
+          </h2>
+          <span className="font-mono-data text-xs text-[#64748B] dark:text-slate-400">
+            {t.galleryHint}
+          </span>
+        </div>
+        <EditorialBentoGallery
+          photos={localizedPhotos}
+          lang={lang}
+          onOpenGallery={onOpenGallery}
+        />
+      </section>
+
       {/* Architectural Spine Timeline */}
       <RevealSection>
       <section aria-labelledby="milestones-heading">
@@ -98,23 +118,6 @@ export function RecognitionPage({ lang, onOpenGallery }: RecognitionPageProps) {
         </div>
       </section>
       </RevealSection>
-
-      {/* Editorial Bento Ceremony Spread */}
-      <section className="border-t border-[#DCE3EF] dark:border-[#1B2A42] pt-12">
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-editorial text-3xl font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
-            {t.galleryHeading}
-          </h2>
-          <span className="font-mono-data text-xs text-[#64748B] dark:text-slate-400">
-            {t.galleryHint}
-          </span>
-        </div>
-        <EditorialBentoGallery
-          photos={localizedPhotos}
-          lang={lang}
-          onOpenGallery={onOpenGallery}
-        />
-      </section>
     </div>
   );
 }

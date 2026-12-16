@@ -324,6 +324,8 @@ export interface BilingualUI {
     heroStatus: string;
     portraitBadgeTitle: string;
     portraitBadgeSub: string;
+    visualShowcaseKicker: string;
+    visualShowcaseHeading: string;
     commandPalette: {
       placeholder: string;
       empty: string;
@@ -1244,6 +1246,8 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       heroStatus: 'Open for Keynotes & International Research Collaborations',
       portraitBadgeTitle: 'Clinical AI & Medical ML',
       portraitBadgeSub: 'Assoc. Prof. · Benha Univ.',
+      visualShowcaseKicker: 'Documented Visual Archive · Click Any Plate to Enlarge',
+      visualShowcaseHeading: 'Signature Academic, National & International Moments',
       commandPalette: {
         placeholder: 'Search 33 publications, monograph chapters, or quick actions...',
         empty: 'No matching publications, sections, or actions found.',
@@ -2162,6 +2166,8 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       heroStatus: 'متاحة للكلمات الرئيسية والتعاون البحثي الدولي',
       portraitBadgeTitle: 'ذكاء اصطناعي إكلينيكي',
       portraitBadgeSub: 'أستاذ مساعد · جامعة بنها',
+      visualShowcaseKicker: 'الأرشيف البصري الموثّق · اضغط على أي لوحة للتكبير',
+      visualShowcaseHeading: 'التوثيق المصوّر للمحطات العلمية والقيادية البارزة',
       commandPalette: {
         placeholder: 'ابحث في الأبحاث المنشورة، فصول الملف، أو الإجراءات السريعة...',
         empty: 'لا توجد نتائج مطابقة لبحثك.',

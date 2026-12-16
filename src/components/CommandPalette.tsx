@@ -314,10 +314,10 @@ export function CommandPalette({
                         >
                           <span className="mt-0.5">{renderIcon(item.icon)}</span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-medium">{item.title}</span>
+                            <span className="block text-sm font-medium leading-snug">{item.title}</span>
                             {item.subtitle && (
                               <span
-                                className={`mt-0.5 block truncate text-xs ${
+                                className={`mt-0.5 block text-xs leading-relaxed ${
                                   isActive
                                     ? 'text-[#D8DFEA]'
                                     : 'text-[#64748B] dark:text-slate-400'

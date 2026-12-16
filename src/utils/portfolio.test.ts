@@ -18,6 +18,7 @@ import {
   isAyaAuthor,
 } from './researchLogic';
 import { buildPortfolioSystemInstruction, suggestRelatedRoutes } from './chatContext';
+import { answerFromVerifiedDossier } from './localPortfolioAgent';
 
 const ARABIC_RE = /[\u0600-\u06FF]/;
 const LATIN_RE = /[A-Za-z]/;
@@ -237,4 +238,25 @@ test('chatContext builds language-locked instructions and localized route sugges
   assert.ok(enRoutes.some((r) => r.path === '/teaching'));
   assert.ok(enRoutes.some((r) => r.path === '/collaborate'));
   assert.ok(enRoutes.every((r) => !ARABIC_RE.test(r.label)));
+});
+
+test('localPortfolioAgent answers EN and AR questions accurately with 100% language purity', () => {
+  const arAns = answerFromVerifiedDossier('حدثني عن أبحاث سرطان الثدي وبراءات الاختراع والتعاون', 'ar');
+  assert.ok(arAns.reply.length > 80);
+  assert.ok(ARABIC_RE.test(arAns.reply));
+  const arCleaned = arAns.reply.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '');
+  assert.equal(
+    LATIN_RE.test(arCleaned),
+    false,
+    `Arabic chatbot reply leaked Latin text: ${arCleaned}`
+  );
+  assert.ok(arAns.suggestedRoutes.length > 0);
+
+  const enAns = answerFromVerifiedDossier(
+    'What are Assoc. Prof. Aya Hossam breast cancer publications, citations, and Elsevier Q1 reviews?',
+    'en'
+  );
+  assert.ok(enAns.reply.length > 80);
+  assert.equal(ARABIC_RE.test(enAns.reply), false, 'English chatbot reply leaked Arabic text');
+  assert.ok(enAns.suggestedRoutes.some((r) => r.path === '/research'));
 });

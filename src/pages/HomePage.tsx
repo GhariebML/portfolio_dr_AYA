@@ -11,11 +11,12 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AnimatedCounter } from '../components/AnimatedCounter';
+import { EditorialFigure, SmartImageCanvas } from '../components/MediaLightbox';
 import { RevealSection } from '../components/RevealSection';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { useToast } from '../components/ToastProvider';
 import { getLocalizedProfiles } from '../data/localizedRecords';
-import { PROFILE, type MediaPhoto, type RoutePath } from '../data/portfolioData';
+import { PHOTO_GALLERIES, PROFILE, type MediaPhoto, type RoutePath } from '../data/portfolioData';
 import { TRANSLATIONS, type Language } from '../data/translations';
 
 interface HomePageProps {
@@ -25,7 +26,7 @@ interface HomePageProps {
 }
 
 export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
-  const [bioExpanded, setBioExpanded] = useState(false);
+  const [bioExpanded, setBioExpanded] = useState(true);
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [cardCopied, setCardCopied] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
@@ -55,6 +56,30 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
       alt: n.imageAlt ?? n.title,
       caption: `${n.title} — ${n.date}`,
     }));
+
+  const trAll = TRANSLATIONS[lang];
+  const featuredPhotos: MediaPhoto[] = [
+    {
+      ...PHOTO_GALLERIES.research[0],
+      alt: trAll.research.galleryCaptions[0] ?? PHOTO_GALLERIES.research[0].alt,
+      caption: trAll.research.galleryCaptions[0] ?? PHOTO_GALLERIES.research[0].caption,
+    },
+    {
+      ...PHOTO_GALLERIES.innovation[0],
+      alt: trAll.innovation.galleryCaptions[0] ?? PHOTO_GALLERIES.innovation[0].alt,
+      caption: trAll.innovation.galleryCaptions[0] ?? PHOTO_GALLERIES.innovation[0].caption,
+    },
+    {
+      ...PHOTO_GALLERIES.teaching[1],
+      alt: trAll.teaching.galleryCaptions[1] ?? PHOTO_GALLERIES.teaching[1].alt,
+      caption: trAll.teaching.galleryCaptions[1] ?? PHOTO_GALLERIES.teaching[1].caption,
+    },
+    {
+      ...PHOTO_GALLERIES.recognition[1],
+      alt: trAll.recognition.galleryCaptions[1] ?? PHOTO_GALLERIES.recognition[1].alt,
+      caption: trAll.recognition.galleryCaptions[1] ?? PHOTO_GALLERIES.recognition[1].caption,
+    },
+  ];
 
   const handleCopyCredentialBio = async () => {
     const text = t.credentialCard.copyText;
@@ -118,41 +143,45 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
               {t.subheadline}
             </p>
 
-            <div className="mt-6 border-t border-[#DCE3EF] dark:border-[#1B2A42] pt-5 space-y-1.5 text-sm">
+            <div className="mt-6 border-t border-[#DCE3EF] dark:border-[#1B2A42] pt-5 space-y-2.5 text-sm">
               <p className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                 {t.fullName}{' '}
                 <span className="font-normal text-[#64748B] dark:text-slate-400">
                   · {t.since}
                 </span>
               </p>
-              <p className="text-xs leading-relaxed text-[#475569] dark:text-slate-400">
-                {t.secondaryRoles.join(' · ')}
-              </p>
+              <div className="flex flex-wrap gap-2">
+                {t.secondaryRoles.map((role) => (
+                  <span
+                    key={role}
+                    className="inline-flex items-center rounded-lg border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF]/85 dark:bg-[#0D1526]/85 px-3 py-1 text-xs font-medium text-[#334155] dark:text-slate-200"
+                  >
+                    {role}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            {/* Clean Unboxed Academic Identifiers — 100% Localized */}
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#475569] dark:text-slate-400">
+            {/* Complete Verified Academic Identifiers Bar — All 7 Profiles + Institutional Email */}
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
               <a
                 href={`mailto:${PROFILE.email}`}
                 dir="ltr"
-                className="font-mono-data font-medium text-[#0A192F] dark:text-[#2DD4BF] hover:underline underline-offset-4"
+                className="inline-flex items-center rounded-md border border-[#0D9488]/30 dark:border-[#2DD4BF]/35 bg-[#0D9488]/8 dark:bg-[#2DD4BF]/10 px-2.5 py-1 font-mono-data font-semibold text-[#0A192F] dark:text-[#2DD4BF] hover:bg-[#0D9488] hover:text-white dark:hover:bg-[#2DD4BF] dark:hover:text-[#060A14] transition-colors"
               >
                 {PROFILE.email}
               </a>
-              {profiles.slice(0, 5).map((item) => (
-                <span key={item.href} className="inline-flex items-center gap-3">
-                  <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#243652]">
-                    ·
-                  </span>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-[#0A192F] dark:hover:text-[#2DD4BF] transition-colors"
-                  >
-                    {item.name}
-                  </a>
-                </span>
+              {profiles.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF]/80 dark:bg-[#0D1526]/80 px-2.5 py-1 font-medium text-[#334155] dark:text-slate-300 hover:border-[#0D9488] hover:text-[#0A192F] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] transition-colors"
+                >
+                  <span>{item.name}</span>
+                  <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
+                </a>
               ))}
             </div>
 
@@ -211,18 +240,18 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
                         0
                       )
                     }
-                    className="block w-full overflow-hidden rounded-[7px] bg-[#E2E8F0] dark:bg-[#060A14] aspect-[4/5] cursor-zoom-in"
+                    className="relative block w-full overflow-hidden rounded-[7px] bg-[#E2E8F0] dark:bg-[#060A14] aspect-[10/11] cursor-zoom-in"
                   >
                     {!portraitFailed ? (
                       <img
                         src={PROFILE.headshotSrc}
                         alt={t.fullName}
                         width={390}
-                        height={488}
+                        height={428}
                         fetchPriority="high"
                         referrerPolicy="no-referrer"
                         onError={() => setPortraitFailed(true)}
-                        className="h-full w-full object-cover object-top transition-transform duration-300 ease-out hover:scale-[1.022]"
+                        className="h-full w-full object-cover object-center transition-transform duration-300 ease-out hover:scale-[1.02]"
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center p-6 text-center font-editorial text-xl text-[#475569]">
@@ -232,16 +261,16 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
                   </button>
                 </div>
 
-                {/* Floating Verified Academic Credential Pill */}
-                <div className="no-print pointer-events-none absolute -bottom-4 inset-x-5 flex items-center gap-2.5 rounded-xl border border-[#E5C17B]/45 bg-[#0A192F]/95 dark:bg-[#09101E]/95 px-3.5 py-2.5 text-[#F7F8FC] shadow-[0_18px_36px_-12px_rgba(6,16,33,0.75)] backdrop-blur-md">
+                {/* Floating Verified Academic Credential Pill (Zero Truncation) */}
+                <div className="no-print pointer-events-none absolute -bottom-4 inset-x-4 flex items-center gap-2.5 rounded-xl border border-[#E5C17B]/45 bg-[#0A192F]/95 dark:bg-[#09101E]/95 px-3.5 py-2.5 text-[#F7F8FC] shadow-[0_18px_36px_-12px_rgba(6,16,33,0.75)] backdrop-blur-md">
                   <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-tr from-[#0D9488]/30 to-[#E5C17B]/30 text-[#E5C17B] ring-1 ring-[#E5C17B]/35">
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <div className="truncate text-[11.5px] font-semibold leading-tight text-[#F7F8FC]">
+                    <div className="text-[11.5px] font-semibold leading-snug text-[#F7F8FC]">
                       {enh.portraitBadgeTitle}
                     </div>
-                    <div className="truncate text-[10.5px] text-[#94A3B8]">
+                    <div className="text-[10.5px] leading-snug text-[#CBD5E1]">
                       {enh.portraitBadgeSub}
                     </div>
                   </div>
@@ -375,6 +404,38 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
           ))}
         </div>
       </section>
+      </RevealSection>
+
+      {/* Signature Documented Visual Archive Showcase (Uncropped Museum Framing) */}
+      <RevealSection>
+        <section aria-labelledby="visual-showcase-heading">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DCE3EF] dark:border-[#1B2A42] pb-4">
+            <div>
+              <p className="font-mono-data text-[11px] font-semibold tracking-wider text-[#0D9488] dark:text-[#2DD4BF]">
+                {enh.visualShowcaseKicker}
+              </p>
+              <h2
+                id="visual-showcase-heading"
+                className="font-editorial mt-1.5 text-3xl font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
+              >
+                {enh.visualShowcaseHeading}
+              </h2>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredPhotos.map((photo, idx) => (
+              <EditorialFigure
+                key={photo.src}
+                photo={photo}
+                figureNumber={lang === 'ar' ? `لوحة 0${idx + 1}` : `Fig. 0${idx + 1}`}
+                aspectClass="aspect-[4/4]"
+                priority={idx < 2}
+                onClick={() => onOpenGallery(featuredPhotos, idx)}
+              />
+            ))}
+          </div>
+        </section>
       </RevealSection>
 
       {/* Tonal Warm Limestone Band: Academic Biography + Same-Language Official Credential Card */}
@@ -614,21 +675,13 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
 
                 {item.image && galleryIdx >= 0 && (
                   <div className="md:col-span-3">
-                    <div className="rounded-lg border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#EEF2F8] dark:bg-[#0D1526] p-1.5">
-                      <button
-                        type="button"
+                    <div className="rounded-xl border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF] dark:bg-[#0D1526] p-1.5 shadow-xs">
+                      <SmartImageCanvas
+                        src={item.image}
+                        alt={item.imageAlt ?? item.title}
+                        aspectClass="aspect-[4/3]"
                         onClick={() => onOpenGallery(newsPhotos, galleryIdx)}
-                        className="block w-full overflow-hidden rounded-[4px] aspect-[16/10] bg-[#E2E8F0] dark:bg-[#060A14] cursor-zoom-in"
-                      >
-                        <img
-                          src={item.image}
-                          alt={item.imageAlt ?? item.title}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover object-top transition-transform duration-300 hover:scale-[1.03]"
-                        />
-                      </button>
+                      />
                     </div>
                   </div>
                 )}
