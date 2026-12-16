@@ -1,4 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { LUXURY_SPRING } from './MotionPrimitives';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -143,6 +145,31 @@ function FormattedAssistantReply({ text }: { text: string }) {
       })}
     </div>
   );
+}
+
+function StreamingAssistantReply({ text, animateStream }: { text: string; animateStream: boolean }) {
+  const [visibleChars, setVisibleChars] = useState(animateStream ? 18 : text.length);
+
+  useEffect(() => {
+    if (!animateStream) {
+      setVisibleChars(text.length);
+      return;
+    }
+    setVisibleChars(18);
+    const step = Math.max(12, Math.ceil(text.length / 28));
+    const timer = window.setInterval(() => {
+      setVisibleChars((prev) => {
+        if (prev + step >= text.length) {
+          window.clearInterval(timer);
+          return text.length;
+        }
+        return prev + step;
+      });
+    }, 22);
+    return () => window.clearInterval(timer);
+  }, [animateStream, text]);
+
+  return <FormattedAssistantReply text={text.slice(0, visibleChars)} />;
 }
 
 export function PortfolioChatbot({ lang, currentPath, onNavigate }: PortfolioChatbotProps) {
@@ -306,29 +333,42 @@ export function PortfolioChatbot({ lang, currentPath, onNavigate }: PortfolioCha
   };
 
   return (
-    <div className="no-print fixed bottom-4 end-4 z-40 sm:bottom-6 sm:end-6">
-      {!isOpen ? (
-        <button
-          type="button"
-          onClick={() => setIsOpen(true)}
-          aria-label={t.launcherTooltip}
-          title={t.launcherTooltip}
-          className="group relative inline-flex h-12 items-center gap-2.5 rounded-full border border-[#2DD4BF]/55 bg-[#0A192F] px-4 text-xs font-semibold text-[#F7F8FC] shadow-[0_14px_34px_-10px_rgba(14,35,64,0.72)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#112B52] hover:border-[#2DD4BF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] cursor-pointer sm:px-5"
-        >
-          <span
-            aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-[#2DD4BF] pulse-gold-dot"
-          />
-          <MessageSquareText className="h-4 w-4 text-[#2DD4BF] transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
-          <span className="hidden sm:inline">{t.launcherLabel}</span>
-        </button>
-      ) : (
-        <section
-          role="dialog"
-          aria-modal="false"
-          aria-labelledby="portfolio-chatbot-title"
-          className="animate-monograph-enter flex flex-col overflow-hidden rounded-xl border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] shadow-[0_24px_60px_-20px_rgba(14,35,64,0.45)] w-[calc(100vw-2rem)] max-w-[410px] h-[min(78vh,600px)]"
-        >
+    <div className="no-print fixed bottom-20 end-4 z-40 md:bottom-6 md:end-6">
+      <AnimatePresence mode="wait" initial={false}>
+        {!isOpen ? (
+          <motion.button
+            key="chat-launcher"
+            type="button"
+            initial={{ opacity: 0, scale: 0.9, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 8 }}
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.95 }}
+            transition={LUXURY_SPRING}
+            onClick={() => setIsOpen(true)}
+            aria-label={t.launcherTooltip}
+            title={t.launcherTooltip}
+            className="cta-shimmer group relative inline-flex h-12 items-center gap-2.5 rounded-full border border-[#2DD4BF]/55 bg-[#0A192F] px-4 text-xs font-semibold text-[#F7F8FC] shadow-[0_14px_34px_-10px_rgba(14,35,64,0.72)] hover:bg-[#112B52] hover:border-[#2DD4BF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2DD4BF] cursor-pointer sm:px-5"
+          >
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-[#2DD4BF] pulse-gold-dot"
+            />
+            <MessageSquareText className="h-4 w-4 text-[#2DD4BF] transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+            <span className="hidden sm:inline">{t.launcherLabel}</span>
+          </motion.button>
+        ) : (
+          <motion.section
+            key="chat-panel"
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 14 }}
+            transition={LUXURY_SPRING}
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby="portfolio-chatbot-title"
+            className="flex flex-col overflow-hidden rounded-2xl border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] shadow-[0_24px_60px_-20px_rgba(14,35,64,0.5)] w-[calc(100vw-2rem)] max-w-[410px] h-[min(72vh,580px)] md:h-[min(78vh,600px)]"
+          >
           {/* Oxford Navy Editorial Header */}
           <header className="flex items-center justify-between gap-3 border-b border-[#1E3A5F] bg-[#0A192F] px-4 py-3.5 text-[#F7F8FC]">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -417,8 +457,11 @@ export function PortfolioChatbot({ lang, currentPath, onNavigate }: PortfolioCha
                       {msg.text}
                     </div>
                   ) : (
-                    <div className="w-full rounded-xl rounded-es-sm border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF] dark:bg-[#0D1526] p-3.5">
-                      <FormattedAssistantReply text={msg.text} />
+                    <div className="w-full rounded-xl rounded-es-sm border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF] dark:bg-[#0D1526] p-3.5 shadow-2xs">
+                      <StreamingAssistantReply
+                        text={msg.text}
+                        animateStream={msg.id === messages[messages.length - 1]?.id}
+                      />
 
                       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8EEF7] dark:border-[#1B2A42] pt-2.5">
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -470,9 +513,14 @@ export function PortfolioChatbot({ lang, currentPath, onNavigate }: PortfolioCha
             {isLoading && (
               <div
                 aria-live="polite"
-                className="rounded-xl border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF] dark:bg-[#0D1526] px-3.5 py-3 text-xs font-medium text-[#64748B] dark:text-slate-300"
+                className="inline-flex items-center gap-2.5 rounded-xl border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF] dark:bg-[#0D1526] px-3.5 py-3 text-xs font-medium text-[#64748B] dark:text-slate-300"
               >
-                {t.thinkingLabel}
+                <span className="inline-flex items-center gap-1" aria-hidden="true">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF] animate-bounce [animation-delay:0ms]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF] animate-bounce [animation-delay:140ms]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488] dark:bg-[#2DD4BF] animate-bounce [animation-delay:280ms]" />
+                </span>
+                <span>{t.thinkingLabel}</span>
               </div>
             )}
 
@@ -534,8 +582,9 @@ export function PortfolioChatbot({ lang, currentPath, onNavigate }: PortfolioCha
               {t.disclaimer}
             </p>
           </footer>
-        </section>
-      )}
+          </motion.section>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

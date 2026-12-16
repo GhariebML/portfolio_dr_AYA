@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'motion/react';
 import { EditorialBentoGallery } from '../components/MediaLightbox';
 import { RevealSection } from '../components/RevealSection';
 import { SpotlightCard } from '../components/SpotlightCard';
@@ -10,6 +12,17 @@ interface RecognitionPageProps {
 }
 
 export function RecognitionPage({ lang, onOpenGallery }: RecognitionPageProps) {
+  const timelineRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 80%', 'end 30%'],
+  });
+  const spineProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
   const t = TRANSLATIONS[lang].recognition;
   const localizedPhotos: MediaPhoto[] = PHOTO_GALLERIES.recognition.map((photo, idx) => ({
     ...photo,
@@ -61,7 +74,16 @@ export function RecognitionPage({ lang, onOpenGallery }: RecognitionPageProps) {
         >
           {t.milestonesHeading}
         </h2>
-        <ol className="relative mt-8 space-y-6 ps-6 sm:ps-8 before:absolute before:inset-y-2 before:start-0 before:w-[2px] before:bg-gradient-to-b before:from-[#0D9488] before:via-[#B8863B] before:to-[#0A192F]/30 dark:before:from-[#2DD4BF] dark:before:via-[#E5C17B] dark:before:to-[#1B2A42]">
+        <ol
+          ref={timelineRef}
+          className="relative mt-8 space-y-6 ps-6 sm:ps-8 before:absolute before:inset-y-2 before:start-0 before:w-[2px] before:bg-[#DCE3EF] dark:before:bg-[#1B2A42]"
+        >
+          {/* Scroll-Linked Luminous Progress Beam */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: spineProgress }}
+            className="pointer-events-none absolute inset-y-2 start-0 w-[2.5px] origin-top rounded-full bg-gradient-to-b from-[#0D9488] via-[#2DD4BF] to-[#E5C17B] shadow-[0_0_12px_rgba(45,212,191,0.55)]"
+          />
           {t.milestones.map((item, idx) => (
             <li key={item.year} className="relative">
               <span

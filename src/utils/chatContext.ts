@@ -2,14 +2,14 @@ import {
   OPENALEX_METRICS,
   PROFILE,
   type RoutePath,
-} from '../data/portfolioData';
+} from '../data/portfolioData.js';
 import {
   getLocalizedIPs,
   getLocalizedPeerReviews,
   getLocalizedPublications,
   getLocalizedTopCited,
-} from '../data/localizedRecords';
-import { TRANSLATIONS, type Language } from '../data/translations';
+} from '../data/localizedRecords.js';
+import { TRANSLATIONS, type Language } from '../data/translations.js';
 
 export interface RouteSuggestion {
   path: RoutePath;

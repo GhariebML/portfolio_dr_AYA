@@ -10,8 +10,8 @@ import {
   type PeerReviewRecord,
   type Publication,
   type TopCitedPaper,
-} from './portfolioData';
-import type { Language } from './translations';
+} from './portfolioData.js';
+import type { Language } from './translations.js';
 
 interface ArabicPublicationOverride {
   title: string;

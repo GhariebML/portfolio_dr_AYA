@@ -1,7 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
-import type { Language } from '../src/data/translations';
-import { buildPortfolioSystemInstruction, suggestRelatedRoutes } from '../src/utils/chatContext';
-import { answerFromVerifiedDossier } from '../src/utils/localPortfolioAgent';
+import type { Language } from '../src/data/translations.js';
+import { buildPortfolioSystemInstruction, suggestRelatedRoutes } from '../src/utils/chatContext.js';
+import { answerFromVerifiedDossier } from '../src/utils/localPortfolioAgent.js';
 
 interface IncomingMessage {
   role: 'user' | 'assistant';

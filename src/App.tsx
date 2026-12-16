@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Globe, Moon, Printer, Sun } from 'lucide-react';
+import { AnimatePresence } from 'motion/react';
 import { BackToTop } from './components/BackToTop';
 import { CommandPalette } from './components/CommandPalette';
 import { GlobalFooter } from './components/GlobalFooter';
 import { LightboxModal, type LightboxState } from './components/MediaLightbox';
+import { MobileBottomDock } from './components/MobileBottomDock';
+import { AmbientAuroraBackground, PageTransition } from './components/MotionPrimitives';
 import { PortfolioChatbot } from './components/PortfolioChatbot';
 import { ToastProvider } from './components/ToastProvider';
 import { TopNav } from './components/TopNav';
@@ -147,104 +149,31 @@ export default function App() {
 
   return (
     <ToastProvider>
-      <div className="min-h-screen flex flex-col bg-[#F7F8FC] dark:bg-[#060A14] text-[#0F172A] dark:text-[#F1F5F9] transition-colors">
+      <div className="relative min-h-screen flex flex-col bg-[#F7F8FC] dark:bg-[#060A14] text-[#0F172A] dark:text-[#F1F5F9] transition-colors pb-16 md:pb-0">
+        <AmbientAuroraBackground />
+
         <a href="#main-content" className="skip-link no-print">
           {ui.nav.skipToMain}
         </a>
 
         <TopNav
           lang={lang}
+          isDark={isDark}
           currentPath={currentValidRoute}
           scrollProgress={scrollProgress}
           onNavigate={navigate}
           onChangeLang={setLang}
+          onToggleTheme={() => setIsDark((v) => !v)}
           onOpenSearch={() => setCommandOpen(true)}
         />
 
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto w-full max-w-[1160px] flex-1 px-5 pt-6 pb-12 md:px-8 md:pt-8 md:pb-16 focus:outline-none"
+        className="mx-auto w-full max-w-[1160px] flex-1 px-5 pt-7 pb-12 md:px-8 md:pt-10 md:pb-16 focus:outline-none"
       >
-        {/* Architectural Monograph Edition Bar (Institutional Masthead + Instant Bilingual Switch) */}
-        <div className="no-print mb-10 border-b border-[#DCE3EF] dark:border-[#1B2A42] pb-4">
-          <div className="oxford-double-rule mb-3.5" aria-hidden="true" />
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#64748B] dark:text-slate-400">
-              <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
-                {ui.editionBar.facultyLine}
-              </span>
-              <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#243652]">
-                ·
-              </span>
-              <span className="font-mono-data text-[11px] text-[#0D9488] dark:text-[#2DD4BF]">
-                {ui.editionBar.editionLabel}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2.5">
-              {/* Instant Bilingual Segmented Toggle (EN / AR) */}
-              <div
-                role="group"
-                aria-label={ui.editionBar.langSwitchLabel}
-                className="inline-flex items-center rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#EEF2F8] dark:bg-[#0D1526] p-0.5"
-              >
-                <button
-                  type="button"
-                  onClick={() => setLang('en')}
-                  aria-pressed={lang === 'en'}
-                  className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                    lang === 'en'
-                      ? 'bg-[#0A192F] dark:bg-[#2DD4BF] text-[#FFFFFF] dark:text-[#060A14]'
-                      : 'text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
-                  }`}
-                >
-                  <Globe className="h-3 w-3 opacity-80" aria-hidden="true" />
-                  <span>{ui.editionBar.enBtn}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang('ar')}
-                  aria-pressed={lang === 'ar'}
-                  className={`rounded px-3 py-1 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
-                    lang === 'ar'
-                      ? 'bg-[#0A192F] dark:bg-[#2DD4BF] text-[#FFFFFF] dark:text-[#060A14]'
-                      : 'text-[#475569] dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
-                  }`}
-                >
-                  {ui.editionBar.arBtn}
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setIsDark((v) => !v)}
-                aria-label={isDark ? ui.footer.lightTheme : ui.footer.darkTheme}
-                title={isDark ? ui.footer.lightTheme : ui.footer.darkTheme}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF] dark:bg-[#0D1526] text-[#334155] dark:text-slate-300 hover:border-[#0A192F] hover:text-[#0A192F] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer"
-              >
-                {isDark ? (
-                  <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => window.print()}
-                aria-label={ui.footer.printDossier}
-                title={ui.footer.printDossier}
-                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-md border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF] dark:bg-[#0D1526] px-2.5 text-xs font-medium text-[#334155] dark:text-slate-300 hover:border-[#0A192F] hover:text-[#0A192F] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{ui.editionBar.printLabel}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div key={`${rawPath}-${lang}`} className="animate-monograph-enter">
+        <AnimatePresence mode="wait">
+          <PageTransition routeKey={`${rawPath}-${lang}`}>
           {rawPath === '/' && (
             <HomePage lang={lang} onNavigate={navigate} onOpenGallery={handleOpenGallery} />
           )}
@@ -290,8 +219,15 @@ export default function App() {
               </div>
             </section>
           )}
-        </div>
+          </PageTransition>
+        </AnimatePresence>
       </main>
+
+      <MobileBottomDock
+        lang={lang}
+        currentPath={currentValidRoute}
+        onNavigate={navigate}
+      />
 
       <GlobalFooter
         lang={lang}

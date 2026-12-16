@@ -1,12 +1,12 @@
-import { OPENALEX_METRICS, PROFILE } from '../data/portfolioData';
+import { OPENALEX_METRICS, PROFILE } from '../data/portfolioData.js';
 import {
   getLocalizedIPs,
   getLocalizedPeerReviews,
   getLocalizedPublications,
   getLocalizedTopCited,
-} from '../data/localizedRecords';
-import { TRANSLATIONS, type Language } from '../data/translations';
-import { suggestRelatedRoutes, type RouteSuggestion } from './chatContext';
+} from '../data/localizedRecords.js';
+import { TRANSLATIONS, type Language } from '../data/translations.js';
+import { suggestRelatedRoutes, type RouteSuggestion } from './chatContext.js';
 
 export interface LocalAgentAnswer {
   reply: string;

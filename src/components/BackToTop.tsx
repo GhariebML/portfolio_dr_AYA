@@ -21,7 +21,7 @@ export function BackToTop({ scrollProgress, label }: BackToTopProps) {
       onClick={handleClick}
       aria-label={label}
       title={label}
-      className={`no-print fixed bottom-20 start-5 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC]/92 dark:bg-[#0D1526]/92 text-[#0A192F] dark:text-[#2DD4BF] shadow-[0_10px_28px_-10px_rgba(14,35,64,0.35)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] cursor-pointer sm:bottom-6 sm:start-6 ${
+      className={`no-print fixed bottom-20 start-4 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC]/92 dark:bg-[#0D1526]/92 text-[#0A192F] dark:text-[#2DD4BF] shadow-[0_10px_28px_-10px_rgba(14,35,64,0.35)] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-[#0D9488] dark:hover:border-[#2DD4BF] cursor-pointer md:bottom-6 md:start-6 ${
         visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-3 pointer-events-none'
       }`}
     >

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { LUXURY_SPRING } from './MotionPrimitives';
 import {
   BookOpen,
   Compass,
@@ -218,8 +220,6 @@ export function CommandPalette({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeIndex, filtered, isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const renderIcon = (icon: PaletteItem['icon']) => {
     switch (icon) {
       case 'section':
@@ -250,16 +250,28 @@ export function CommandPalette({
   ];
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={t.placeholder}
-      className="no-print fixed inset-0 z-50 flex items-start justify-center bg-[#061021]/55 px-4 pt-[10vh] backdrop-blur-sm"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div className="animate-monograph-enter w-full max-w-2xl overflow-hidden rounded-xl border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#09101E] shadow-[0_28px_70px_-18px_rgba(9,24,46,0.7)]">
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.16 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.placeholder}
+          className="no-print fixed inset-0 z-50 flex items-start justify-center bg-[#061021]/60 px-4 pt-[10vh] backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: -12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: -10 }}
+            transition={LUXURY_SPRING}
+            className="w-full max-w-2xl overflow-hidden rounded-2xl border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#09101E] shadow-[0_28px_70px_-18px_rgba(9,24,46,0.7)]"
+          >
         {/* Search Input Header */}
         <div className="flex items-center gap-3 border-b border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF] dark:bg-[#0D1526] px-4 py-3.5">
           <Search className="h-4 w-4 shrink-0 text-[#0D9488] dark:text-[#2DD4BF]" aria-hidden="true" />
@@ -345,7 +357,9 @@ export function CommandPalette({
           </div>
           <span>{t.hintClose}</span>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

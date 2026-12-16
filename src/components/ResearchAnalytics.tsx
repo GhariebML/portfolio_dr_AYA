@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { getLocalizedPublications } from '../data/localizedRecords';
 import { OPENALEX_METRICS } from '../data/portfolioData';
 import { TRANSLATIONS, type Language } from '../data/translations';
 import { computeAuthorshipByEra, computePublisherBreakdown } from '../utils/researchLogic';
+import { LUXURY_SPRING } from './MotionPrimitives';
 
 interface ResearchAnalyticsProps {
   lang: Language;
@@ -156,22 +158,32 @@ export function ResearchAnalytics({
               { id: 'citations', label: t.tabCites },
               { id: 'leadership', label: t.tabLeadership },
             ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={chartMode === tab.id}
-              onClick={() => setChartMode(tab.id)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                chartMode === tab.id
-                  ? 'bg-[#FFFFFF] dark:bg-[#1B2A40] text-[#0A192F] dark:text-[#F1F5F9] shadow-xs'
-                  : 'text-[#64748B] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+          ).map((tab) => {
+            const active = chartMode === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setChartMode(tab.id)}
+                className={`relative z-10 rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  active
+                    ? 'text-[#0A192F] dark:text-[#060A14]'
+                    : 'text-[#64748B] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="research-analytics-tab"
+                    transition={LUXURY_SPRING}
+                    className="absolute inset-0 -z-10 rounded-md bg-[#FFFFFF] dark:bg-[#2DD4BF] shadow-xs"
+                  />
+                )}
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -324,11 +336,12 @@ export function ResearchAnalytics({
                           height={plotH + padBottom}
                           fill="transparent"
                         />
-                        <rect
+                        <motion.rect
                           x={centerX - pubBarW / 2}
-                          y={y}
+                          initial={{ y: padTop + plotH, height: 0 }}
+                          animate={{ y, height: barH }}
+                          transition={{ duration: 0.48, delay: i * 0.025, ease: [0.16, 1, 0.3, 1] }}
                           width={pubBarW}
-                          height={barH}
                           rx={4}
                           fill={
                             d.count === 0
@@ -458,11 +471,12 @@ export function ResearchAnalytics({
                           height={plotH + padBottom}
                           fill="transparent"
                         />
-                        <rect
+                        <motion.rect
                           x={centerX - citeBarW / 2}
-                          y={y}
+                          initial={{ y: padTop + plotH, height: 0 }}
+                          animate={{ y, height: barH }}
+                          transition={{ duration: 0.48, delay: i * 0.03, ease: [0.16, 1, 0.3, 1] }}
                           width={citeBarW}
-                          height={barH}
                           rx={2}
                           className={`transition-colors duration-150 ${
                             isHovered || isPeak

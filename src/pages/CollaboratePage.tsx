@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy, Download, Mail, Send } from 'lucide-react';
+import { LUXURY_SPRING } from '../components/MotionPrimitives';
 import { RevealSection } from '../components/RevealSection';
 import { useToast } from '../components/ToastProvider';
 import { getLocalizedProfiles, SPEAKER_BIOS_BY_LANG } from '../data/localizedRecords';
@@ -159,20 +161,30 @@ export function CollaboratePage({ lang }: CollaboratePageProps) {
                   {composer.trackLabel}
                 </span>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {t.pathways.map((path, idx) => (
-                    <button
-                      key={path.title}
-                      type="button"
-                      onClick={() => setSelectedTrack(idx)}
-                      className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                        selectedTrack === idx
-                          ? 'border-[#0A192F] dark:border-[#2DD4BF] bg-[#0A192F] dark:bg-[#2DD4BF] text-white dark:text-[#060A14]'
-                          : 'border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] text-[#475569] dark:text-slate-300 hover:border-[#0D9488]'
-                      }`}
-                    >
-                      {path.title}
-                    </button>
-                  ))}
+                  {t.pathways.map((path, idx) => {
+                    const active = selectedTrack === idx;
+                    return (
+                      <button
+                        key={path.title}
+                        type="button"
+                        onClick={() => setSelectedTrack(idx)}
+                        className={`relative z-10 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? 'border-[#0A192F] dark:border-[#2DD4BF] text-white dark:text-[#060A14]'
+                            : 'border-[#DCE3EF] dark:border-[#1B2A42] bg-[#F7F8FC] dark:bg-[#060A14] text-[#475569] dark:text-slate-300 hover:border-[#0D9488]'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="composer-pathway-pill"
+                            transition={LUXURY_SPRING}
+                            className="absolute inset-0 -z-10 rounded-lg bg-[#0A192F] dark:bg-[#2DD4BF]"
+                          />
+                        )}
+                        <span>{path.title}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
