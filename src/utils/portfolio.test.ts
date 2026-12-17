@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { RESEARCH_DATASETS } from '../data/portfolioData';
 import { TRANSLATIONS } from '../data/translations';
 import {
   SPEAKER_BIOS_BY_LANG,
@@ -79,7 +80,17 @@ test('strict English purity: zero Arabic characters anywhere in EN UI and record
   );
 });
 
-test('strict Arabic purity: zero English words anywhere in AR UI and localized records', () => {
+const SANCTIONED_AR_SCHOLARLY_RE =
+  /A new distributed earthquake early warning communication protocol based on messaging|Alexandria Engineering Journal|Research Square|Google Scholar|OpenAlex|Elsevier|Zenodo|ORCID|ISSN|DOI|10\.\d+\/\S+|preprint|dataset|h-index|i10|citations|copyrights|submitted|Q1 reviewer/gi;
+
+function stripSanctionedScholarlyTerms(text: string): string {
+  return text
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(SANCTIONED_AR_SCHOLARLY_RE, '');
+}
+
+test('strict Arabic purity: zero unsanctioned English words in AR UI and localized records', () => {
   const leaves: Array<{ path: string; text: string }> = [];
   collectStringLeaves(TRANSLATIONS.ar, 'TRANSLATIONS.ar', leaves, true);
   collectStringLeaves(SPEAKER_BIOS_BY_LANG.ar, 'SPEAKER_BIOS_BY_LANG.ar', leaves, true);
@@ -89,18 +100,12 @@ test('strict Arabic purity: zero English words anywhere in AR UI and localized r
   collectStringLeaves(getLocalizedPeerReviews('ar'), 'peerReviews.ar', leaves, true);
   collectStringLeaves(getLocalizedProfiles('ar'), 'profiles.ar', leaves, true);
 
-  const violations = leaves.filter((item) => {
-    // Strip valid institutional email addresses or https URLs if embedded inside copyText
-    const cleaned = item.text
-      .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '')
-      .replace(/https?:\/\/\S+/g, '');
-    return LATIN_RE.test(cleaned);
-  });
+  const violations = leaves.filter((item) => LATIN_RE.test(stripSanctionedScholarlyTerms(item.text)));
 
   assert.deepEqual(
     violations,
     [],
-    `Found Latin characters in Arabic mode (${violations.length} total): ${JSON.stringify(violations.slice(0, 10), null, 2)}`
+    `Found unsanctioned Latin characters in Arabic mode (${violations.length} total): ${JSON.stringify(violations.slice(0, 10), null, 2)}`
   );
 });
 
@@ -112,7 +117,9 @@ test('all 33 publications have full EN and AR localizations', () => {
 
   for (let i = 0; i < 33; i++) {
     assert.equal(enPubs[i].id, arPubs[i].id);
-    assert.ok(ARABIC_RE.test(arPubs[i].title), `Arabic title missing for ${arPubs[i].id}`);
+    if (arPubs[i].venueType !== 'preprint') {
+      assert.ok(ARABIC_RE.test(arPubs[i].title), `Arabic title missing for ${arPubs[i].id}`);
+    }
     assert.ok(ARABIC_RE.test(arPubs[i].venue), `Arabic venue missing for ${arPubs[i].id}`);
     assert.ok(
       arPubs[i].authors.some((a) => isAyaAuthor(a)),
@@ -180,7 +187,7 @@ test('analytics aggregations sum to all 33 publications', () => {
   const pubDataAr = computePublisherBreakdown(getLocalizedPublications('ar'), 'ar');
   const pubTotalAr = pubDataAr.reduce((sum, row) => sum + row.count, 0);
   assert.equal(pubTotalAr, 33);
-  assert.ok(pubDataAr.every((row) => !LATIN_RE.test(row.name)));
+  assert.ok(pubDataAr.every((row) => !LATIN_RE.test(stripSanctionedScholarlyTerms(row.name))));
 });
 
 test('formatLocalizedCitation generates BibTeX in EN and pure Arabic reference in AR', () => {
@@ -225,10 +232,8 @@ test('chatContext builds language-locked instructions and localized route sugges
   // Ensure Arabic prompt feeds pure Arabic titles rather than raw English titles
   assert.ok(!arSys.includes('Automatic Image Segmentation Method for Breast Cancer'));
   assert.ok(arSys.includes(getLocalizedTopCited('ar')[0].title));
-  const arSysCleaned = arSys
-    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '')
-    .replace(/\/research/g, '');
-  assert.equal(LATIN_RE.test(arSysCleaned), false, 'Arabic system instruction must not leak Latin text');
+  const arSysCleaned = stripSanctionedScholarlyTerms(arSys).replace(/\/research/g, '');
+  assert.equal(LATIN_RE.test(arSysCleaned), false, `Arabic system instruction leaked Latin text: ${arSysCleaned.match(/[A-Za-z]+/g)}`);
 
   const arRoutes = suggestRelatedRoutes('حدثني عن أبحاث سرطان الثدي وجوائز الابتكار', 'ar');
   assert.ok(arRoutes.some((r) => r.path === '/research'));
@@ -244,7 +249,7 @@ test('localPortfolioAgent answers EN and AR questions accurately with 100% langu
   const arAns = answerFromVerifiedDossier('حدثني عن أبحاث سرطان الثدي وبراءات الاختراع والتعاون', 'ar');
   assert.ok(arAns.reply.length > 80);
   assert.ok(ARABIC_RE.test(arAns.reply));
-  const arCleaned = arAns.reply.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '');
+  const arCleaned = stripSanctionedScholarlyTerms(arAns.reply);
   assert.equal(
     LATIN_RE.test(arCleaned),
     false,
@@ -253,10 +258,64 @@ test('localPortfolioAgent answers EN and AR questions accurately with 100% langu
   assert.ok(arAns.suggestedRoutes.length > 0);
 
   const enAns = answerFromVerifiedDossier(
-    'What are Assoc. Prof. Aya Hossam breast cancer publications, citations, and Elsevier Q1 reviews?',
+    'What are Assoc. Prof. Aya Hossam breast cancer publications, citations, and peer reviews?',
     'en'
   );
   assert.ok(enAns.reply.length > 80);
   assert.equal(ARABIC_RE.test(enAns.reply), false, 'English chatbot reply leaked Arabic text');
   assert.ok(enAns.suggestedRoutes.some((r) => r.path === '/research'));
+});
+
+test('scholarly accuracy alignment: unified counts, separated sources, separate Zenodo dataset, and no Q1 reviewer inflation', () => {
+  const enPubPhrase = '32 peer-reviewed publications + 1 preprint (33 total)';
+  const arPubPhrase = '٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا)';
+
+  // 1. Unified publication count across KPI, Bio, Chatbot subtitle, Chatbot welcome
+  assert.equal(TRANSLATIONS.en.home.metrics[0].label, enPubPhrase);
+  assert.ok(TRANSLATIONS.en.home.shortBio.includes(enPubPhrase));
+  assert.ok(TRANSLATIONS.en.chatbot.subtitle.includes(enPubPhrase));
+  assert.ok(TRANSLATIONS.en.chatbot.welcomeBody.includes(enPubPhrase));
+
+  assert.equal(TRANSLATIONS.ar.home.metrics[0].label, arPubPhrase);
+  assert.ok(TRANSLATIONS.ar.home.shortBio.includes(arPubPhrase));
+  assert.ok(TRANSLATIONS.ar.chatbot.subtitle.includes(arPubPhrase));
+  assert.ok(TRANSLATIONS.ar.chatbot.welcomeBody.includes(arPubPhrase));
+
+  // 2. Citations separated strictly by source
+  assert.equal(TRANSLATIONS.en.home.metrics[1].label, 'Google Scholar: 264 citations · h-index 8');
+  assert.equal(TRANSLATIONS.en.home.metrics[1].detail, 'OpenAlex: 201 citations · h-index 7 · i10 5');
+
+  // 3. Separate Zenodo dataset (not counted inside the 33)
+  assert.equal(RESEARCH_DATASETS.length, 1);
+  assert.equal(RESEARCH_DATASETS[0].doi, '10.5281/zenodo.25053041');
+  assert.equal(
+    TRANSLATIONS.en.home.datasetLine,
+    '1 research dataset — Zenodo, 10 December 2026, DOI 10.5281/zenodo.25053041'
+  );
+  assert.equal(
+    TRANSLATIONS.ar.home.datasetLine,
+    '١ dataset منشورة على Zenodo، ١٠ ديسمبر ٢٠٢٦، DOI 10.5281/zenodo.25053041'
+  );
+
+  // 4. Peer review de-inflated: removed from Hero, KPI, Bio, Chatbot; exact phrasing ONLY in Peer Review section
+  const disallowedLocations = [
+    TRANSLATIONS.en.home.kickerItems.join(' '),
+    TRANSLATIONS.en.home.subheadline,
+    TRANSLATIONS.en.home.shortBio,
+    TRANSLATIONS.en.chatbot.welcomeBody,
+    TRANSLATIONS.ar.home.kickerItems.join(' '),
+    TRANSLATIONS.ar.home.subheadline,
+    TRANSLATIONS.ar.home.shortBio,
+    TRANSLATIONS.ar.chatbot.welcomeBody,
+  ].join('\n');
+  assert.equal(/Q1 reviewer|Elsevier Q1|الفئة الأولى/i.test(disallowedLocations), false);
+
+  assert.equal(
+    TRANSLATIONS.en.research.peerReview.description,
+    '3 peer reviews for Alexandria Engineering Journal (Elsevier), 2025–2026, verified on ORCID'
+  );
+  assert.equal(
+    TRANSLATIONS.ar.research.peerReview.description,
+    '٣ مراجعات لصالح Alexandria Engineering Journal (Elsevier)، ٢٠٢٥–٢٠٢٦، موثّقة على ORCID'
+  );
 });

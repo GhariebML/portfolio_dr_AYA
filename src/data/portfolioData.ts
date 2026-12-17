@@ -132,14 +132,25 @@ export const PROFILE = {
   heroHeadline:
     'Clinical Artificial Intelligence for Early Diagnosis — and Scalable Engineering Leadership.',
   heroSubheadline:
-    'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed leads applied machine learning research for early breast cancer and thoracic disease detection, serves as an ORCID-verified Elsevier Q1 peer reviewer, and directs both faculty innovation at Benha University and Egypt’s national Applied AI & Data Analytics track.',
+    'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed leads applied machine learning research for early breast cancer and thoracic disease detection, and directs both faculty innovation at Benha University and Egypt’s national Applied AI & Data Analytics track.',
   shortBio:
-    'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, Egypt. Her research develops explainable artificial intelligence and medical image-analysis systems for early clinical diagnosis—anchored by 32 peer-reviewed publications, two registered intellectual-property rights, verified Elsevier Q1 peer review service, and 264 citations on Google Scholar.',
+    'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, Egypt. Her research develops explainable artificial intelligence and medical image-analysis systems for early clinical diagnosis—anchored by 32 peer-reviewed publications + 1 preprint (33 total), 1 research dataset on Zenodo, 2 registered copyrights, and Google Scholar: 264 citations · h-index 8.',
   longBioParagraphs: [
     'Born in Cairo, Egypt, she graduated first in her faculty in 2012 in Communications and Electronics Engineering (Excellent with Honors; Graduation Project: Smart White Board — Excellent), earning the Best Student Award from both the President of Benha University and the Minister of Higher Education alongside the Best Engineer Award from the Egyptian Engineers Syndicate. She earned her M.Sc. in 2015 (“Energy Efficiency of Wireless Sensor Networks”) and her Ph.D. in 2019 (“An Intelligent Detection System for Breast Cancer Diagnosis”).',
-    'Promoted to Associate Professor in 2024, she bridges rigorous laboratory research with national scale. Across her 33 published works, her authorship trajectory reflects clear scholarly progression—from first author on 10 foundational studies (2015–2021) to senior supervisory author on 21+ interdisciplinary papers (2021–2026). She directs the Creativity and Innovation Support Unit (CISU Shoubra), contributes to the Office of the Advisor to the Minister of Communications and IT for Technological Skills Development, and leads the Applied AI & Data Analytics track in Egypt’s MCIT Digilians Diploma for 210 fellows.',
+    'Promoted to Associate Professor in 2024, she bridges rigorous laboratory research with national scale. Across her 32 peer-reviewed publications + 1 preprint (33 total), her authorship trajectory reflects clear scholarly progression—from first author on 10 foundational studies (2015–2021) to senior supervisory author on 21+ interdisciplinary papers (2021–2026). She directs the Creativity and Innovation Support Unit (CISU Shoubra), contributes to the Office of the Advisor to the Minister of Communications and IT for Technological Skills Development, and leads the Applied AI & Data Analytics track in Egypt’s MCIT Digilians Diploma for 210 fellows.',
   ],
 };
+
+export const RESEARCH_DATASETS = [
+  {
+    enLine: '1 research dataset — Zenodo, 10 December 2026, DOI 10.5281/zenodo.25053041',
+    arLine: '١ dataset منشورة على Zenodo، ١٠ ديسمبر ٢٠٢٦، DOI 10.5281/zenodo.25053041',
+    repository: 'Zenodo',
+    date: '10 December 2026',
+    doi: '10.5281/zenodo.25053041',
+    url: 'https://doi.org/10.5281/zenodo.25053041',
+  },
+];
 
 export const ARABIC_PROFILE = {
   eyebrow: 'بطاقة التعريف الأكاديمية الرسمية',
@@ -149,29 +160,28 @@ export const ARABIC_PROFILE = {
   roles: [
     'مدير وحدة دعم الإبداع والابتكار (CISU) — كلية الهندسة بشبرا، جامعة بنها',
     'رئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات — مبادرة الرواد الرقميون (Digilians)، وزارة الاتصالات وتكنولوجيا المعلومات',
-    'مُحكّمة علمية دولية موثّقة عبر ORCID لمجلة Alexandria Engineering Journal (Elsevier · Q1)',
   ],
   officialBio:
-    'أ.م.د. آية حسام الدين محمود أحمد، أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها، تخرجت الأولى على الكلية عام 2012 بتقدير امتياز مع مرتبة الشرف، وحصلت على الماجستير عام 2015 والدكتوراه عام 2019 في أنظمة الذكاء الاصطناعي للتشخيص المبكر لسرطان الثدي. لها 32 بحثاً محكّماً في دوريات ومؤتمرات دولية (IEEE وSpringer وElsevier وMDPI) وبراءتا ملكية فكرية مسجلتان، كما تشغل منصب مدير وحدة دعم الإبداع والابتكار (CISU شبرا)، ورئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في دبلومة الرواد الرقميون (Digilians) بوزارة الاتصالات وتكنولوجيا المعلومات.',
+    'أ.م.د. آية حسام الدين محمود أحمد، أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها، تخرجت الأولى على الكلية عام 2012 بتقدير امتياز مع مرتبة الشرف، وحصلت على الماجستير عام 2015 والدكتوراه عام 2019 في أنظمة الذكاء الاصطناعي للتشخيص المبكر لسرطان الثدي. لها ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا) و١ dataset منشورة على Zenodo وحقّا ملكية فكرية مسجّلان (2 copyrights)، كما تشغل منصب مدير وحدة دعم الإبداع والابتكار (CISU شبرا)، ورئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في دبلومة الرواد الرقميون (Digilians) بوزارة الاتصالات وتكنولوجيا المعلومات.',
 };
 
 export const HOME_METRICS = [
   {
-    value: '32',
-    label: 'Peer-Reviewed Publications',
-    detail: '2015–2026 (+1 preprint) · 10 first-author & 21 senior-author works',
+    value: '32 + 1',
+    label: '32 peer-reviewed publications + 1 preprint (33 total)',
+    detail: '2015–2026 · 10 first-author & 21 senior-author works',
     route: '/research' as RoutePath,
   },
   {
     value: '264',
-    label: 'Google Scholar Citations',
-    detail: 'h-index 8 (Scholar) · i10-index 5 & 2.67 2-yr mean (OpenAlex)',
+    label: 'Google Scholar: 264 citations · h-index 8',
+    detail: 'OpenAlex: 201 citations · h-index 7 · i10 5',
     href: 'https://scholar.google.com/citations?user=puCflo4AAAAJ&hl=en',
   },
   {
-    value: '3× Q1',
-    label: 'Elsevier Peer Reviews & 2 IPs',
-    detail: 'ORCID-verified Alexandria Eng. J. reviews (2025–26) + IP Nos. 003595–96',
+    value: '2',
+    label: '2 Registered Copyrights',
+    detail: 'Issue Nos. 003595 & 003596 (Sept 2020) · + 1 Zenodo dataset',
     route: '/research' as RoutePath,
   },
   {
@@ -209,14 +219,14 @@ export const PEER_REVIEW_RECORDS: PeerReviewRecord[] = [
   {
     journal: 'Alexandria Engineering Journal',
     publisher: 'Elsevier',
-    quartile: 'SCIE · Q1',
+    quartile: 'Verified on ORCID',
     issn: '1110-0168',
     totalReviews: 3,
     breakdown: [
       { year: 2025, count: 2 },
       { year: 2026, count: 1 },
     ],
-    verificationSource: 'Verified via ORCID Peer Review Registry',
+    verificationSource: '3 peer reviews for Alexandria Engineering Journal (Elsevier), 2025–2026, verified on ORCID',
     verificationUrl: 'https://orcid.org/0000-0003-2797-6786',
   },
 ];
@@ -645,10 +655,10 @@ export const PUBLICATIONS: Publication[] = [
     id: 'pub-2022-08',
     themeId: 5,
     year: 2022,
-    title: 'A New Distributed Earthquake Early Warning Communication Protocol Based on Messaging',
+    title: 'A new distributed earthquake early warning communication protocol based on messaging',
     authors: ['Fatma Ismail', 'Hala Mohamed Abdel-Kader', 'M. Sami Soliman', 'Aya Hossam'],
     authorshipRole: 'senior',
-    venue: 'Research Square Preprint (not peer-reviewed)',
+    venue: 'Research Square preprint (not peer-reviewed)',
     publisher: 'Research Square',
     venueType: 'preprint',
     doi: '10.21203/rs.3.rs-2033467/v1',
@@ -835,10 +845,10 @@ export function formatBibTeX(pub: Publication): string {
 
 export const ACADEMIC_SERVICE = [
   {
-    role: 'Verified International Peer Reviewer (Q1)',
+    role: 'Peer Reviewer',
     event: 'Alexandria Engineering Journal — Elsevier (ISSN 1110-0168)',
     period: '2025 – 2026',
-    detail: '3 ORCID-verified peer review completions (2 in 2025, 1 in 2026) for Elsevier’s Q1 SCIE engineering journal.',
+    detail: '3 peer reviews for Alexandria Engineering Journal (Elsevier), 2025–2026, verified on ORCID.',
   },
   {
     role: 'Organizing Committee & Speaker',
@@ -986,15 +996,15 @@ export const DIGILIANS_ROLES = [
 export const MILESTONES = [
   {
     year: '2026',
-    title: 'National AI Track Leadership, Q1 Peer Review & International Conference Service',
+    title: 'National AI Track Leadership & International Conference Service',
     detail:
-      'Track Head for 210 fellows at MCIT Digilians; Director of CISU Shoubra; ORCID-verified Elsevier Q1 peer reviewer; Organizing Committee member and speaker at the Arab Conference on Energy and AI (Arab League, Cairo).',
+      'Track Head for 210 fellows at MCIT Digilians; Director of CISU Shoubra; Organizing Committee member and speaker at the Arab Conference on Energy and AI (Arab League, Cairo).',
   },
   {
     year: '2025',
-    title: 'Elsevier Q1 Review Service, Faculty Leadership Honor & Global Student Podiums',
+    title: 'Faculty Leadership Honor & Global Student Podiums',
     detail:
-      'Completed verified Q1 peer reviews for Alexandria Engineering Journal; honored by Dean Prof. Dr. Gamal Abdel Aziz for leadership as Director of E-Learning Affairs (July 2025); mentored Rehelper to two international 1st-place finishes.',
+      'Honored by Dean Prof. Dr. Gamal Abdel Aziz for leadership as Director of E-Learning Affairs (July 2025); mentored Rehelper to two international 1st-place finishes; completed verified peer reviews for Alexandria Engineering Journal (Elsevier).',
   },
   {
     year: '2024',
@@ -1114,7 +1124,7 @@ export const ACADEMIC_PROFILES: AcademicProfileLink[] = [
   {
     name: 'ORCID',
     handle: '0000-0003-2797-6786',
-    description: 'Persistent international researcher ID & verified Elsevier Q1 peer reviews',
+    description: 'Persistent international researcher ID & verified peer review record',
     href: 'https://orcid.org/0000-0003-2797-6786',
   },
   {
@@ -1125,8 +1135,8 @@ export const ACADEMIC_PROFILES: AcademicProfileLink[] = [
   },
   {
     name: 'OpenAlex',
-    handle: 'A5062727829 · i10-index 5',
-    description: 'Open scholarly graph, citation momentum & 2-year mean citedness (2.67)',
+    handle: '201 citations · h-index 7 · i10 5',
+    description: 'Open scholarly graph (A5062727829), citation momentum & 2-year mean citedness (2.67)',
     href: 'https://openalex.org/A5062727829',
   },
   {
@@ -1154,7 +1164,7 @@ export const COLLABORATION_PATHS = [
     title: 'International Research & Grant Partnerships',
     subject: 'Research & Grant Collaboration — Medical AI / Applied ML',
     description:
-      'Joint grant proposals (Horizon Europe, DAAD, international clinical consortia), co-authored Q1 journal publications, and medical imaging dataset collaborations.',
+      'Joint grant proposals (Horizon Europe, DAAD, international clinical consortia), co-authored peer-reviewed journal publications, and medical imaging dataset collaborations.',
     promptHint: 'Include your institution, target call or dataset, and proposed research scope.',
   },
   {
@@ -1165,19 +1175,19 @@ export const COLLABORATION_PATHS = [
     promptHint: 'Include degree level, university, research topic, and expected defense timeline.',
   },
   {
-    title: 'Keynotes, Q1 Review & Technical Committees',
+    title: 'Keynotes, Peer Review & Technical Committees',
     subject: 'Invitation: Keynote, Journal Review, TPC, or Advisory',
     description:
-      'Keynote addresses, SCIE/Q1 journal peer review, IEEE/Springer technical program committees, academic innovation-unit design, and national AI curriculum advisory.',
+      'Keynote addresses, international journal peer review, IEEE/Springer technical program committees, academic innovation-unit design, and national AI curriculum advisory.',
     promptHint: 'Include event or journal details, audience profile, and timeline.',
   },
 ];
 
 export const SPEAKER_KIT = {
   shortBio50:
-    'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, Egypt. Her research develops explainable AI systems for early medical diagnosis (32 peer-reviewed publications, 2 IP rights, verified Elsevier Q1 reviewer). She directs CISU Shoubra and leads the Applied AI & Data Analytics track in Egypt’s MCIT Digilians initiative.',
+    'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, Egypt. Her research develops explainable AI systems for early medical diagnosis (32 peer-reviewed publications + 1 preprint, 33 total; 1 Zenodo research dataset; 2 registered copyrights). She directs CISU Shoubra and leads the Applied AI & Data Analytics track in Egypt’s MCIT Digilians initiative.',
   standardBio120:
-    'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, where she graduated first in her faculty (2012, Excellent with Honors) and completed her M.Sc. (2015) and Ph.D. (2019) in intelligent breast cancer detection. Her research focuses on applied machine learning and deep learning for early clinical diagnosis, yielding 32 peer-reviewed publications, 264 Google Scholar citations (h-index 8), verified Elsevier Q1 peer review service, and two registered intellectual-property rights. Beyond her laboratory, she directs the Creativity and Innovation Support Unit (CISU Shoubra)—mentoring student teams to international first-place finishes—and serves as Track Head of Applied AI & Data Analytics in the Ministry of Communications and Information Technology’s Digilians Diploma, guiding 210 fellows nationwide.',
+    'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, where she graduated first in her faculty (2012, Excellent with Honors) and completed her M.Sc. (2015) and Ph.D. (2019) in intelligent breast cancer detection. Her research focuses on applied machine learning and deep learning for early clinical diagnosis, yielding 32 peer-reviewed publications + 1 preprint (33 total), 1 research dataset on Zenodo, Google Scholar: 264 citations · h-index 8 (OpenAlex: 201 citations · h-index 7 · i10 5), and 2 registered copyrights. Beyond her laboratory, she directs the Creativity and Innovation Support Unit (CISU Shoubra)—mentoring student teams to international first-place finishes—and serves as Track Head of Applied AI & Data Analytics in the Ministry of Communications and Information Technology’s Digilians Diploma, guiding 210 fellows nationwide.',
   arabicBio: ARABIC_PROFILE.officialBio,
   keynoteTopics: [
     {

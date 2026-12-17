@@ -9,6 +9,7 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
+  Database,
   Download,
   ShieldCheck,
   Sparkles,
@@ -26,7 +27,7 @@ import { RevealSection } from '../components/RevealSection';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { useToast } from '../components/ToastProvider';
 import { getLocalizedProfiles } from '../data/localizedRecords';
-import { PHOTO_GALLERIES, PROFILE, type MediaPhoto, type RoutePath } from '../data/portfolioData';
+import { PHOTO_GALLERIES, PROFILE, RESEARCH_DATASETS, type MediaPhoto, type RoutePath } from '../data/portfolioData';
 import { TRANSLATIONS, type Language } from '../data/translations';
 
 interface HomePageProps {
@@ -375,6 +376,26 @@ export function HomePage({ lang, onNavigate, onOpenGallery }: HomePageProps) {
               </button>
             );
           })}
+        </div>
+
+        {/* Dedicated Separate Research Dataset Line (Not Counted Inside the 33 Publications) */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#FFFFFF]/80 dark:bg-[#0D1526]/80 px-4 py-3 text-xs">
+          <div className="flex items-center gap-2.5 text-[#334155] dark:text-slate-200">
+            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#0D9488]/12 dark:bg-[#2DD4BF]/15 text-[#0D9488] dark:text-[#2DD4BF]">
+              <Database className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+            <span className="font-medium leading-relaxed">{t.datasetLine}</span>
+          </div>
+          <a
+            href={RESEARCH_DATASETS[0].url}
+            target="_blank"
+            rel="noreferrer"
+            dir="ltr"
+            className="inline-flex items-center gap-1 font-mono-data text-[11px] font-semibold text-[#0D9488] dark:text-[#2DD4BF] hover:underline underline-offset-4 whitespace-nowrap"
+          >
+            <span>DOI {RESEARCH_DATASETS[0].doi}</span>
+            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+          </a>
         </div>
       </section>
 

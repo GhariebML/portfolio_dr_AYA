@@ -142,10 +142,10 @@ const ARABIC_PUBLICATION_OVERRIDES: Record<string, ArabicPublicationOverride> = 
     venue: 'مجلة بنها للعلوم التطبيقية، المجلد 7، العدد 50، ص 237–256',
   },
   'pub-2022-08': {
-    title: 'بروتوكول اتصال موزع جديد للإنذار المبكر بالزلازل بالاعتماد على تبادل الرسائل',
+    title: 'A new distributed earthquake early warning communication protocol based on messaging',
     authors: ['فاطمة إسماعيل', 'هالة محمد عبد القادر', 'محمود سامي سليمان', 'آية حسام'],
-    venue: 'نسخة بحثية أولية على منصة ريسيرش سكوير',
-    publisher: 'منصة ريسيرش سكوير',
+    venue: 'Research Square preprint (غير محكّمة)',
+    publisher: 'Research Square',
   },
   'pub-2021-01': {
     title: 'نظام كشف ذكي لتشخيص كوفيد-19 باستخدام صور الأشعة المقطعية',
@@ -270,31 +270,31 @@ const ARABIC_IPS: IntellectualProperty[] = [
 
 const ARABIC_PEER_REVIEWS: PeerReviewRecord[] = [
   {
-    journal: 'مجلة الإسكندرية للهندسة',
-    publisher: 'دار النشر الدولية إلسيفير',
-    quartile: 'تصنيف الفئة الأولى عالمياً',
+    journal: 'Alexandria Engineering Journal',
+    publisher: 'Elsevier',
+    quartile: 'موثّقة على ORCID',
     issn: '1110-0168',
     totalReviews: 3,
     breakdown: [
       { year: 2025, count: 2 },
       { year: 2026, count: 1 },
     ],
-    verificationSource: 'موثّق رسمياً عبر سجل معرّف الباحثين الدولي أوركيد',
+    verificationSource: '٣ مراجعات لصالح Alexandria Engineering Journal (Elsevier)، ٢٠٢٥–٢٠٢٦، موثّقة على ORCID',
     verificationUrl: 'https://orcid.org/0000-0003-2797-6786',
   },
 ];
 
 const ARABIC_ACADEMIC_PROFILES: AcademicProfileLink[] = [
   {
-    name: 'الباحث العلمي من جوجل',
-    handle: '264 استشهاداً · معامل هيرش 8',
+    name: 'Google Scholar',
+    handle: '264 citations · h-index 8',
     description: 'السجل الكامل للأبحاث المنشورة ومؤشرات الاستشهاد المباشرة',
     href: 'https://scholar.google.com/citations?user=puCflo4AAAAJ&hl=en',
   },
   {
-    name: 'معرّف الباحثين الدولي أوركيد',
+    name: 'ORCID',
     handle: '0000-0003-2797-6786',
-    description: 'المعرّف البحثي الدولي الموحّد وسجل التحكيم الموثّق في دار إلسيفير',
+    description: 'المعرّف البحثي الدولي الموحّد وسجل المراجعات العلمية الموثّقة',
     href: 'https://orcid.org/0000-0003-2797-6786',
   },
   {
@@ -304,8 +304,8 @@ const ARABIC_ACADEMIC_PROFILES: AcademicProfileLink[] = [
     href: 'https://www.scopus.com/authid/detail.uri?authorId=57218836723',
   },
   {
-    name: 'منصة أوبن أليكس العلمية',
-    handle: '201 استشهاد · 5 أبحاث تتجاوز 10 استشهادات',
+    name: 'OpenAlex',
+    handle: '201 citations · h-index 7 · i10 5',
     description: 'سجل النشر المفتوح وزخم الاستشهادات بمعدل حديث 2.67',
     href: 'https://openalex.org/A5062727829',
   },
@@ -340,15 +340,15 @@ export const SPEAKER_BIOS_BY_LANG: Record<Language, LocalizedSpeakerBios> = {
     shortBio: SPEAKER_KIT.shortBio50,
     fullBio: SPEAKER_KIT.standardBio120,
     officialCardBio:
-      'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, Egypt. Ranked 1st in her faculty (2012, Excellent with Honors), she holds an M.Sc. (2015) and Ph.D. (2019) in intelligent breast cancer detection, with 32 peer-reviewed publications, 264 Google Scholar citations (h-index 8), ORCID-verified Elsevier Q1 peer review service, and two registered IP rights. She directs CISU Shoubra and leads the Applied AI & Data Analytics track in Egypt’s MCIT Digilians Diploma.',
+      'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, Egypt. Ranked 1st in her faculty (2012, Excellent with Honors), she holds an M.Sc. (2015) and Ph.D. (2019) in intelligent breast cancer detection, with 32 peer-reviewed publications + 1 preprint (33 total), 1 research dataset on Zenodo (DOI 10.5281/zenodo.25053041), Google Scholar: 264 citations · h-index 8, OpenAlex: 201 citations · h-index 7 · i10 5, and 2 registered copyrights. She directs CISU Shoubra and leads the Applied AI & Data Analytics track in Egypt’s MCIT Digilians Diploma.',
   },
   ar: {
     shortBio:
-      'أ.م.د. آية حسام الدين محمود أحمد أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها. تركز أبحاثها على تطوير أنظمة الذكاء الاصطناعي القابل للتفسير للتشخيص الطبي المبكر، بسجل يضم 32 بحثاً محكّماً وحقّي ملكية فكرية وتحكيم دولي موثّق في مجلات الفئة الأولى. تدير وحدة دعم الإبداع والابتكار بالكلية وتقود مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في مبادرة الرواد الرقميون بوزارة الاتصالات.',
+      'أ.م.د. آية حسام الدين محمود أحمد أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها. تركز أبحاثها على تطوير أنظمة الذكاء الاصطناعي القابل للتفسير للتشخيص الطبي المبكر، بسجل يضم ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا)، و١ dataset منشورة على Zenodo، وحقَّي ملكية فكرية مسجّلَين (2 copyrights). تدير وحدة دعم الإبداع والابتكار بالكلية وتقود مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في مبادرة الرواد الرقميون بوزارة الاتصالات.',
     fullBio:
-      'أ.م.د. آية حسام الدين محمود أحمد أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها، تخرجت الأولى على الكلية عام 2012 بتقدير امتياز مع مرتبة الشرف، ونالت درجة الماجستير عام 2015 والدكتوراه عام 2019 في أنظمة الكشف الذكي لتشخيص سرطان الثدي. تركز أبحاثها على التعلم الآلي التطبيقي والتعلم العميق للتشخيص السريري المبكر، وأثمرت 32 بحثاً محكّماً في دوريات ومؤتمرات عالمية، وأكثر من 264 استشهاداً علمياً بمعامل هيرش 8، وتحكيماً دولياً موثّقاً لدى دار إلسيفير في مجلة الإسكندرية للهندسة، وحقّي ملكية فكرية مسجلين. وتقود وحدة دعم الإبداع والابتكار بالكلية مع توجيه الفرق الطلابية لمنصات التتويج الدولية، كما تشغل منصب رئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في دبلومة الرواد الرقميون بوزارة الاتصالات وتكنولوجيا المعلومات لإعداد 210 متدربين.',
+      'أ.م.د. آية حسام الدين محمود أحمد أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها، تخرجت الأولى على الكلية عام 2012 بتقدير امتياز مع مرتبة الشرف، ونالت درجة الماجستير عام 2015 والدكتوراه عام 2019 في أنظمة الكشف الذكي لتشخيص سرطان الثدي. تركز أبحاثها على التعلم الآلي التطبيقي والتعلم العميق للتشخيص السريري المبكر، وأثمرت ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا)، و١ dataset منشورة على Zenodo، وGoogle Scholar: 264 citations · h-index 8، وOpenAlex: 201 citations · h-index 7 · i10 5، وحقَّي ملكية فكرية مسجّلَين (2 copyrights). وتقود وحدة دعم الإبداع والابتكار بالكلية مع توجيه الفرق الطلابية لمنصات التتويج الدولية، كما تشغل منصب رئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في دبلومة الرواد الرقميون بوزارة الاتصالات وتكنولوجيا المعلومات لإعداد 210 متدربين.',
     officialCardBio:
-      'أ.م.د. آية حسام الدين محمود أحمد، أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها، الأولى على الكلية عام 2012 بتقدير امتياز مع مرتبة الشرف، حاصلة على الماجستير عام 2015 والدكتوراه عام 2019 في أنظمة الذكاء الاصطناعي للتشخيص المبكر لسرطان الثدي. لها 32 بحثاً محكّماً في دوريات ومؤتمرات عالمية وحقّا ملكية فكرية مسجلان وتحكيم دولي موثّق في دار إلسيفير، وتدير وحدة دعم الإبداع والابتكار بكلية الهندسة بشبرا، كما تقود مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في دبلومة الرواد الرقميون بوزارة الاتصالات وتكنولوجيا المعلومات.',
+      'أ.م.د. آية حسام الدين محمود أحمد، أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها، الأولى على الكلية عام 2012 بتقدير امتياز مع مرتبة الشرف، حاصلة على الماجستير عام 2015 والدكتوراه عام 2019 في أنظمة الذكاء الاصطناعي للتشخيص المبكر لسرطان الثدي. لها ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا) و١ dataset منشورة على Zenodo وحقّا ملكية فكرية مسجّلان (2 copyrights)، وتدير وحدة دعم الإبداع والابتكار بكلية الهندسة بشبرا، كما تقود مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في دبلومة الرواد الرقميون بوزارة الاتصالات وتكنولوجيا المعلومات.',
   },
 };
 

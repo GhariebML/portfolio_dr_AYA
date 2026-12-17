@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, BookMarked, Check, Copy, Search, X } from 'lucide-react';
+import { ArrowUpRight, BookMarked, Check, Copy, Database, Search, X } from 'lucide-react';
 import { CitationModal } from '../components/CitationModal';
 import { EditorialBentoGallery } from '../components/MediaLightbox';
 import { ResearchAnalytics } from '../components/ResearchAnalytics';
@@ -12,6 +12,7 @@ import {
 } from '../data/localizedRecords';
 import {
   PHOTO_GALLERIES,
+  RESEARCH_DATASETS,
   type AuthorshipRole,
   type MediaPhoto,
   type Publication,
@@ -442,6 +443,20 @@ export function ResearchPage({ lang, onOpenGallery }: ResearchPageProps) {
               {t.archiveHeading}
             </h2>
             <p className="mt-1 text-sm text-[#475569] dark:text-slate-400">{t.archiveLead}</p>
+            <div className="mt-2.5 inline-flex flex-wrap items-center gap-2 rounded-lg border border-[#DCE3EF] dark:border-[#1B2A42] bg-[#EEF2F8]/70 dark:bg-[#0D1526] px-3 py-1.5 text-xs text-[#334155] dark:text-slate-200">
+              <Database className="h-3.5 w-3.5 shrink-0 text-[#0D9488] dark:text-[#2DD4BF]" aria-hidden="true" />
+              <span className="font-medium">{t.datasetLine}</span>
+              <a
+                href={RESEARCH_DATASETS[0].url}
+                target="_blank"
+                rel="noreferrer"
+                dir="ltr"
+                className="inline-flex items-center gap-0.5 font-mono-data text-[11px] font-semibold text-[#0D9488] dark:text-[#2DD4BF] hover:underline underline-offset-4"
+              >
+                <span>Zenodo</span>
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </div>
           </div>
           <span className="font-mono-data text-xs font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
             {t.showingPrefix} {filteredPublications.length} {t.ofWord} {publications.length}

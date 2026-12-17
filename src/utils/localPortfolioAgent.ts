@@ -143,24 +143,20 @@ export function answerFromVerifiedDossier(
     if (isGreetingOnly) {
       sections.push(
         `### مرحباً بك في المساعد الأكاديمي الموثّق\nأنا المساعد الرقمي الرسمي لملف **أ.م.د. آية حسام الدين محمود أحمد**، أستاذ مساعد الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها، ومدير وحدة دعم الإبداع والابتكار، ورئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في دبلومة الرواد الرقميون بوزارة الاتصالات.`,
-        `يمكنك سؤالي عن:\n- **الأبحاث العلمية (33 عملاً)** في الذكاء الاصطناعي الطبي والتشخيص المبكر لسرطان الثدي وأمراض الصدر.\n- **مؤشرات الاستشهاد والتحكيم الدولي** في مجلات الفئة الأولى وحقوق الملكية الفكرية.\n- **القيادة الأكاديمية والابتكار** في وحدة دعم الإبداع والابتكار ومبادرة الرواد الرقميون.\n- **التعاون البحثي والدعوات العلمية** والكلمات الرئيسية والإشراف الأكاديمي.`
+        `يمكنك سؤالي عن:\n- **الأبحاث العلمية (٣٢ بحثًا محكّمًا + ١ preprint — ٣٣ إجمالًا)** و**١ dataset على Zenodo** في الذكاء الاصطناعي الطبي والتشخيص المبكر.\n- **مؤشرات الاستشهاد** (Google Scholar وOpenAlex بشكل منفصل) و**حقوق الملكية الفكرية (2 copyrights)**.\n- **القيادة الأكاديمية والابتكار** في وحدة دعم الإبداع والابتكار ومبادرة الرواد الرقميون.\n- **التعاون البحثي والدعوات العلمية** والكلمات الرئيسية والإشراف الأكاديمي.`
       );
     } else {
       if (wantsIp) {
         const ipBullets = ips
           .map((ip) => `- **${ip.title}** — رقم القيد ${ip.issueNumber} (${ip.date})، المخترعون: ${ip.inventors}.`)
           .join('\n');
-        sections.push(`### حقوق الملكية الفكرية المسجّلة\nتمتلك أ.م.د. آية حسام **حقَّي ملكية فكرية مسجّلَين رسمياً** يدعمان تطبيقات الذكاء الاصطناعي والأنظمة الهندسية الذكية:\n${ipBullets}`);
+        sections.push(`### حقوق الملكية الفكرية المسجّلة (2 copyrights)\nتمتلك أ.م.د. آية حسام **حقَّي ملكية فكرية مسجّلَين رسمياً (2 copyrights)**:\n${ipBullets}`);
       }
 
       if (wantsPeerReview) {
-        const prBullets = peerReviews
-          .map(
-            (r) =>
-              `- **${r.journal}** (${r.publisher} · ${r.quartile}): **${r.totalReviews} تحكيمات علمية دولية موثّقة** عبر سجل أوركيد الرسمي (${r.breakdown.map((b) => `${b.count} في عام ${b.year}`).join('، ')}).`
-          )
-          .join('\n');
-        sections.push(`### التحكيم العلمي الدولي في دوريات الفئة الأولى\nتُسهم أ.م.د. آية حسام كمحكّمة علمية دولية معتمدة:\n${prBullets}`);
+        sections.push(
+          `### سجل المراجعات العلمية\n- **٣ مراجعات لصالح Alexandria Engineering Journal (Elsevier)، ٢٠٢٥–٢٠٢٦، موثّقة على ORCID** (مراجعتان في عام 2025 ومراجعة في عام 2026).`
+        );
       }
 
       if (wantsMetrics) {
@@ -169,7 +165,7 @@ export function answerFromVerifiedDossier(
           .map((p) => `- **«${p.title}»** (${p.year}) — **${p.citations} استشهاداً**، ${p.venue}.`)
           .join('\n');
         sections.push(
-          `### المؤشرات البحثية والاستشهادات الموثّقة\n- **إجمالي الإنتاج العلمي:** 32 بحثاً محكّماً منشوراً بالإضافة إلى مسودة بحثية واحدة (33 عملاً علمياً بين 2015 و2026)، منها **10 أبحاث كباحثة أولى** و**21 بحثاً كباحثة رئيسية ومشرفة**.\n- **الباحث العلمي من جوجل:** **${OPENALEX_METRICS.scholarTotalCitations} استشهاداً** بمعامل هيرش **${OPENALEX_METRICS.scholarHIndex}**.\n- **قاعدة أوبن أليكس الدولية:** **${OPENALEX_METRICS.indexedWorks} عملاً مفهرساً** و**${OPENALEX_METRICS.totalCitations} استشهاداً**، بمتوسط استشهاد سنتين **${OPENALEX_METRICS.twoYearMeanCitedness}** ونمو سنوي **61.5%**.\n\n### أبرز الأبحاث الأعلى استشهاداً\n${topBullets}`
+          `### المؤشرات البحثية والاستشهادات الموثّقة\n- **إجمالي الإنتاج العلمي:** ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا، بين 2015 و2026)، منها **10 أبحاث كباحثة أولى** و**21 بحثاً كباحثة رئيسية ومشرفة**.\n- **قاعدة البيانات البحثية (منفصلة عن الـ 33):** ١ dataset منشورة على Zenodo، ١٠ ديسمبر ٢٠٢٦، DOI 10.5281/zenodo.25053041.\n- **Google Scholar:** 264 citations · h-index 8.\n- **OpenAlex:** 201 citations · h-index 7 · i10 5 (بمتوسط سنتين ${OPENALEX_METRICS.twoYearMeanCitedness} ونمو سنوي +61.5%).\n\n### أبرز الأبحاث الأعلى استشهاداً\n${topBullets}`
         );
       }
 
@@ -239,7 +235,7 @@ export function answerFromVerifiedDossier(
       if (sections.length === 0) {
         sections.push(
           `### نبذة تنفيذية — أ.م.د. آية حسام الدين محمود أحمد\nتشغل **أ.م.د. آية حسام** منصب **أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها** (منذ عام 2024)، بعد تخرجها الأولى على الكلية بتقدير امتياز مع مرتبة الشرف عام 2012 وحصولها على الماجستير عام 2015 والدكتوراه عام 2019 في التشخيص الذكي المبكر لسرطان الثدي.`,
-          `- **الإنتاج والأثر العلمي:** 32 بحثاً دولياً محكّماً ومسودة بحثية، حقّا ملكية فكرية مسجّلان، تحكيم دولي موثّق في مجلة الإسكندرية للهندسة من الفئة الأولى، و${OPENALEX_METRICS.scholarTotalCitations} استشهاداً علمياً.\n- **الأدوار القيادية:** مدير وحدة دعم الإبداع والابتكار بهندسة شبرا، ورئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في مبادرة الرواد الرقميون بوزارة الاتصالات (210 متدربين).\n- **التواصل الرسمي:** ${PROFILE.email}`
+          `- **الإنتاج والأثر العلمي:** ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا)، ١ dataset منشورة على Zenodo، حقّا ملكية فكرية مسجّلان (2 copyrights)، وGoogle Scholar: 264 citations · h-index 8.\n- **الأدوار القيادية:** مدير وحدة دعم الإبداع والابتكار بهندسة شبرا، ورئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في مبادرة الرواد الرقميون بوزارة الاتصالات (210 متدربين).\n- **التواصل الرسمي:** ${PROFILE.email}`
         );
       }
     }
@@ -248,7 +244,7 @@ export function answerFromVerifiedDossier(
     if (isGreetingOnly) {
       sections.push(
         `### Welcome to the Official Academic Portfolio Concierge\nI am the verified portfolio assistant for **${PROFILE.fullOfficialName}**, ${PROFILE.rank} at ${PROFILE.institution}, Director of CISU Shoubra, and Track Head of Applied AI & Data Analytics in Egypt's MCIT Digilians initiative.`,
-        `You can ask me about:\n- **Research & Clinical AI (33 Works):** Early breast cancer and thoracic diagnosis, IoT, WSNs, solar systems, and optical MEMS.\n- **Verified Impact & Service:** Citation metrics (${OPENALEX_METRICS.scholarTotalCitations} Google Scholar citations), Elsevier Q1 peer review, and 2 registered IP rights.\n- **National & Faculty Leadership:** CISU Shoubra international student podiums and MCIT Digilians (210 fellows).\n- **Collaboration & Keynotes:** Joint grants, postgraduate supervision, and speaking inquiries.`
+        `You can ask me about:\n- **Research & Clinical AI:** 32 peer-reviewed publications + 1 preprint (33 total), plus 1 research dataset on Zenodo (DOI 10.5281/zenodo.25053041).\n- **Verified Impact & Copyrights:** Google Scholar: 264 citations · h-index 8; OpenAlex: 201 citations · h-index 7 · i10 5; and 2 registered copyrights.\n- **National & Faculty Leadership:** CISU Shoubra international student podiums and MCIT Digilians (210 fellows).\n- **Collaboration & Keynotes:** Joint grants, postgraduate supervision, and speaking inquiries.`
       );
     } else {
       if (wantsIp) {
@@ -256,18 +252,14 @@ export function answerFromVerifiedDossier(
           .map((ip) => `- **${ip.title}** — Registration ${ip.issueNumber} (${ip.date}); Inventors: ${ip.inventors}.`)
           .join('\n');
         sections.push(
-          `### Registered Intellectual Property\nAssoc. Prof. Aya Hossam holds **two officially registered intellectual-property rights**:\n${ipBullets}`
+          `### 2 Registered Copyrights\nAssoc. Prof. Aya Hossam holds **2 registered copyrights**:\n${ipBullets}`
         );
       }
 
       if (wantsPeerReview) {
-        const prBullets = peerReviews
-          .map(
-            (r) =>
-              `- **${r.journal}** (${r.publisher} · ${r.quartile}, ISSN ${r.issn}): **${r.totalReviews} ORCID-verified international peer reviews** (${r.breakdown.map((b) => `${b.count} in ${b.year}`).join(', ')}).`
-          )
-          .join('\n');
-        sections.push(`### Verified Q1 International Peer Review\n${prBullets}`);
+        sections.push(
+          `### Peer Review Record\n- **3 peer reviews for Alexandria Engineering Journal (Elsevier), 2025–2026, verified on ORCID** (2 in 2025, 1 in 2026).`
+        );
       }
 
       if (wantsMetrics) {
@@ -276,7 +268,7 @@ export function answerFromVerifiedDossier(
           .map((p) => `- **"${p.title}"** (${p.year}) — **${p.citations} citations**, ${p.venue}.`)
           .join('\n');
         sections.push(
-          `### Citation & Scholarly Impact Metrics\n- **Total Output:** 32 peer-reviewed publications + 1 preprint (33 works, 2015–2026), including **10 first-author** and **21 senior supervisory-author** studies.\n- **Google Scholar:** **${OPENALEX_METRICS.scholarTotalCitations} citations** (h-index **${OPENALEX_METRICS.scholarHIndex}**).\n- **OpenAlex:** **${OPENALEX_METRICS.indexedWorks} indexed works**, **${OPENALEX_METRICS.totalCitations} citations**, 2-year mean citedness **${OPENALEX_METRICS.twoYearMeanCitedness}**, and **+61.5% YoY citation growth**.\n\n### Most-Cited Works\n${topBullets}`
+          `### Citation & Scholarly Impact Metrics (Separated by Source)\n- **Total Output:** 32 peer-reviewed publications + 1 preprint (33 total, 2015–2026), including **10 first-author** and **21 senior supervisory-author** studies.\n- **Research Dataset (separate from the 33):** 1 research dataset — Zenodo, 10 December 2026, DOI 10.5281/zenodo.25053041.\n- **Google Scholar:** 264 citations · h-index 8.\n- **OpenAlex:** 201 citations · h-index 7 · i10 5 (26 indexed works, 2-year mean citedness ${OPENALEX_METRICS.twoYearMeanCitedness}, +61.5% YoY citation growth).\n\n### Most-Cited Works\n${topBullets}`
         );
       }
 
@@ -346,7 +338,7 @@ export function answerFromVerifiedDossier(
       if (sections.length === 0) {
         sections.push(
           `### Executive Profile — ${PROFILE.fullOfficialName}\n**${PROFILE.fullOfficialName}** is an **${PROFILE.rank}** at **${PROFILE.institution}** (${PROFILE.since}). She graduated first in her faculty (2012, Excellent with Honors) and earned her M.Sc. (2015) and Ph.D. (2019) in intelligent breast cancer diagnosis.`,
-          `- **Research & Impact:** 32 peer-reviewed publications + 1 preprint, 2 registered IP rights, ORCID-verified Elsevier Q1 peer reviewer (*Alexandria Engineering Journal*), and ${OPENALEX_METRICS.scholarTotalCitations} Google Scholar citations.\n- **Executive Leadership:** Director of CISU Shoubra and Track Head of Applied AI & Data Analytics in Egypt's MCIT Digilians Diploma (210 fellows).\n- **Official Email:** ${PROFILE.email}`
+          `- **Research & Impact:** 32 peer-reviewed publications + 1 preprint (33 total), 1 research dataset — Zenodo (10 December 2026, DOI 10.5281/zenodo.25053041), 2 registered copyrights, Google Scholar: 264 citations · h-index 8, and OpenAlex: 201 citations · h-index 7 · i10 5.\n- **Executive Leadership:** Director of CISU Shoubra and Track Head of Applied AI & Data Analytics in Egypt's MCIT Digilians Diploma (210 fellows).\n- **Official Email:** ${PROFILE.email}`
         );
       }
     }

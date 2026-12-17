@@ -202,7 +202,7 @@ export function ResearchAnalytics({
         </div>
         <div>
           <div className="font-editorial text-3xl font-semibold tabular-nums text-[#0A192F] dark:text-[#F1F5F9]">
-            {OPENALEX_METRICS.i10Index}
+            {OPENALEX_METRICS.totalCitations}
           </div>
           <div className="text-[11px] font-medium text-[#334155] dark:text-slate-300">
             {t.openAlexLabel}

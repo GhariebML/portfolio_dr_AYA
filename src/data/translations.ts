@@ -86,6 +86,7 @@ export interface BilingualUI {
     location: string;
     idPrefix: string;
     metrics: { value: string; label: string; detail: string; route?: RoutePath; href?: string }[];
+    datasetLine: string;
     bioKicker: string;
     bioTitle: string;
     bioSubtitle: string;
@@ -195,6 +196,7 @@ export interface BilingualUI {
     serviceItems: { role: string; event: string; period: string; detail: string }[];
     archiveHeading: string;
     archiveLead: string;
+    datasetLine: string;
     showingPrefix: string;
     ofWord: string;
     yearFilterPrefix: string;
@@ -386,7 +388,7 @@ export interface BilingualUI {
 export const TRANSLATIONS: Record<Language, BilingualUI> = {
   en: {
     metaDescription:
-      'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed, Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University. Clinical AI for early medical diagnosis, 32 peer-reviewed publications, Elsevier Q1 peer reviewer, 2 registered IP rights, Director of CISU Shoubra, and Track Head of Applied AI & Data Analytics (MCIT Digilians).',
+      'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed, Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University. Clinical AI for early medical diagnosis, 32 peer-reviewed publications + 1 preprint (33 total), 1 research dataset on Zenodo, 2 registered copyrights, Director of CISU Shoubra, and Track Head of Applied AI & Data Analytics (MCIT Digilians).',
     nav: {
       brand: 'Assoc. Prof. Aya Hossam',
       overview: 'Overview',
@@ -415,7 +417,7 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
     },
     routeTitles: {
       '/': 'Assoc. Prof. Aya Hossam · Clinical AI, Research & Academic Leadership',
-      '/research': 'Research, Q1 Review & 32 Publications · Assoc. Prof. Aya Hossam',
+      '/research': 'Research & 32 Peer-Reviewed Publications + 1 Preprint · Assoc. Prof. Aya Hossam',
       '/innovation': 'Innovation & CISU Shoubra · Assoc. Prof. Aya Hossam',
       '/teaching': 'Teaching, Degrees & Engineering Stack · Assoc. Prof. Aya Hossam',
       '/recognition': 'Honors & Recognition (2012–2026) · Assoc. Prof. Aya Hossam',
@@ -433,7 +435,7 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       monographIndex: 'Monograph Index',
       verifiedIds: 'Verified Academic Identifiers',
       chapters: [
-        { path: '/research', label: '01 · Research & Q1 Review' },
+        { path: '/research', label: '01 · Research & Peer Review' },
         { path: '/innovation', label: '02 · Innovation & CISU Shoubra' },
         { path: '/teaching', label: '03 · Teaching, Degrees & Stack' },
         { path: '/recognition', label: '04 · Honors & Recognition' },
@@ -458,14 +460,14 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       launcherLabel: 'Ask Portfolio Assistant',
       launcherTooltip: 'Ask about research, publications, or collaboration',
       title: 'Academic Portfolio Assistant',
-      subtitle: 'Grounded in verified CV, ORCID & 33 publications',
+      subtitle: 'Grounded in CV, ORCID & 32 peer-reviewed publications + 1 preprint (33 total)',
       welcomeTitle: 'How may I assist your review?',
       welcomeBody:
-        'Ask about Assoc. Prof. Aya Hossam’s clinical AI research, 32 peer-reviewed works, Elsevier Q1 peer reviews, CISU Shoubra leadership, MCIT Digilians track, or collaboration pathways.',
+        'Ask about Assoc. Prof. Aya Hossam’s clinical AI research, 32 peer-reviewed publications + 1 preprint (33 total), 1 Zenodo research dataset, 2 registered copyrights, CISU Shoubra leadership, MCIT Digilians track, or collaboration pathways.',
       suggestedHeading: 'Suggested inquiries',
       suggestedPrompts: [
         'Summarize her clinical AI and breast cancer research impact',
-        'What are her top-cited papers and Q1 peer review records?',
+        'What are her top-cited papers and registered copyrights?',
         'Tell me about her CISU Shoubra and MCIT Digilians leadership',
         'How can international partners collaborate on grants or supervision?',
       ],
@@ -482,11 +484,11 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       disclaimer: 'Responses are grounded exclusively in verified portfolio and CV records.',
     },
     home: {
-      kickerItems: ['Faculty Monograph', 'Benha University', 'Clinical AI', 'Elsevier Q1 Reviewer'],
+      kickerItems: ['Faculty Monograph', 'Benha University', 'Clinical AI'],
       headline:
         'Clinical Artificial Intelligence for Early Diagnosis — and Scalable Engineering Leadership.',
       subheadline:
-        'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed leads applied machine learning research for early breast cancer and thoracic disease detection, serves as an ORCID-verified Elsevier Q1 peer reviewer, and directs both faculty innovation at Benha University and Egypt’s national Applied AI & Data Analytics track.',
+        'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed leads applied machine learning research for early breast cancer and thoracic disease detection, and directs both faculty innovation at Benha University and Egypt’s national Applied AI & Data Analytics track.',
       fullName: 'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed',
       since: 'Associate Professor since 2024',
       secondaryRoles: [
@@ -500,21 +502,21 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       idPrefix: 'ORCID',
       metrics: [
         {
-          value: '32',
-          label: 'Peer-Reviewed Publications',
-          detail: '2015–2026 (+1 preprint) · 10 first-author & 21 senior-author works',
+          value: '32 + 1',
+          label: '32 peer-reviewed publications + 1 preprint (33 total)',
+          detail: '2015–2026 · 10 first-author & 21 senior-author works',
           route: '/research',
         },
         {
           value: '264',
-          label: 'Google Scholar Citations',
-          detail: 'h-index 8 (Scholar) · i10-index 5 & 2.67 2-yr mean (OpenAlex)',
+          label: 'Google Scholar: 264 citations · h-index 8',
+          detail: 'OpenAlex: 201 citations · h-index 7 · i10 5',
           href: 'https://scholar.google.com/citations?user=puCflo4AAAAJ&hl=en',
         },
         {
-          value: '3× Q1',
-          label: 'Elsevier Peer Reviews & 2 IPs',
-          detail: 'ORCID-verified Alexandria Eng. J. reviews (2025–26) + IP Nos. 003595–96',
+          value: '2',
+          label: '2 Registered Copyrights',
+          detail: 'Issue Nos. 003595 & 003596 (Sept 2020) · + 1 Zenodo dataset',
           route: '/research',
         },
         {
@@ -524,15 +526,16 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
           route: '/teaching',
         },
       ],
+      datasetLine: '1 research dataset — Zenodo, 10 December 2026, DOI 10.5281/zenodo.25053041',
       bioKicker: 'Biographical Note · Ranked 1st in Faculty (2012)',
       bioTitle: 'Academic Biography',
       bioSubtitle:
         'Department of Electrical Engineering · Shoubra Faculty of Engineering, Benha University · Cairo, Egypt',
       shortBio:
-        'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, Egypt. Her research develops explainable artificial intelligence and medical image-analysis systems for early clinical diagnosis—anchored by 32 peer-reviewed publications, two registered intellectual-property rights, verified Elsevier Q1 peer review service, and 264 citations on Google Scholar.',
+        'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, Egypt. Her research develops explainable artificial intelligence and medical image-analysis systems for early clinical diagnosis—anchored by 32 peer-reviewed publications + 1 preprint (33 total), 1 research dataset on Zenodo, 2 registered copyrights, and Google Scholar: 264 citations · h-index 8.',
       longBio: [
         'Born in Cairo, Egypt, she graduated first in her faculty in 2012 in Communications and Electronics Engineering (Excellent with Honors; Graduation Project: Smart White Board — Excellent), earning the Best Student Award from both the President of Benha University and the Minister of Higher Education alongside the Best Engineer Award from the Egyptian Engineers Syndicate. She earned her M.Sc. in 2015 (“Energy Efficiency of Wireless Sensor Networks”) and her Ph.D. in 2019 (“An Intelligent Detection System for Breast Cancer Diagnosis”).',
-        'Promoted to Associate Professor in 2024, she bridges rigorous laboratory research with national scale. Across her 33 published works, her authorship trajectory reflects clear scholarly progression—from first author on 10 foundational studies (2015–2021) to senior supervisory author on 21+ interdisciplinary papers (2021–2026). She directs the Creativity and Innovation Support Unit (CISU Shoubra), contributes to the Office of the Advisor to the Minister of Communications and IT for Technological Skills Development, and leads the Applied AI & Data Analytics track in Egypt’s MCIT Digilians Diploma for 210 fellows.',
+        'Promoted to Associate Professor in 2024, she bridges rigorous laboratory research with national scale. Across her 32 peer-reviewed publications + 1 preprint (33 total), her authorship trajectory reflects clear scholarly progression—from first author on 10 foundational studies (2015–2021) to senior supervisory author on 21+ interdisciplinary papers (2021–2026). She directs the Creativity and Innovation Support Unit (CISU Shoubra), contributes to the Office of the Advisor to the Minister of Communications and IT for Technological Skills Development, and leads the Applied AI & Data Analytics track in Egypt’s MCIT Digilians Diploma for 210 fellows.',
       ],
       expandBio: 'Read full academic biography',
       collapseBio: 'Show concise summary',
@@ -545,26 +548,26 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
         roles: [
           'Director, Creativity & Innovation Support Unit (CISU Shoubra), Benha University',
           'Track Head, Applied AI & Data Analytics — MCIT Digilians Specialized Diploma',
-          'ORCID-Verified Peer Reviewer — Alexandria Engineering Journal (Elsevier · SCIE Q1)',
+          '32 peer-reviewed publications + 1 preprint (33 total) · 2 registered copyrights',
         ],
         copyBtn: 'Copy Official Bio',
         copiedBtn: 'Copied Official Bio',
         copyHint: 'Conference & Grant Ready',
         copyText:
-          'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, Egypt. Ranked 1st in her faculty (2012, Excellent with Honors), she holds an M.Sc. (2015) and Ph.D. (2019) in intelligent breast cancer detection, with 32 peer-reviewed publications, 264 Google Scholar citations (h-index 8), ORCID-verified Elsevier Q1 peer review service, and two registered IP rights. She directs CISU Shoubra and leads the Applied AI & Data Analytics track in Egypt’s MCIT Digilians Diploma.',
+          'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed is an Associate Professor of Electrical Engineering at Shoubra Faculty of Engineering, Benha University, Egypt. Ranked 1st in her faculty (2012, Excellent with Honors), she holds an M.Sc. (2015) and Ph.D. (2019) in intelligent breast cancer detection, with 32 peer-reviewed publications + 1 preprint (33 total), 1 research dataset on Zenodo (DOI 10.5281/zenodo.25053041), Google Scholar: 264 citations · h-index 8, OpenAlex: 201 citations · h-index 7 · i10 5, and 2 registered copyrights. She directs CISU Shoubra and leads the Applied AI & Data Analytics track in Egypt’s MCIT Digilians Diploma.',
       },
       executiveBand: {
         eyebrow: 'Three-Pillar Institutional Impact',
         title: 'From Clinical AI Discovery to National Engineering Scale.',
         subtitle:
-          'Combining peer-reviewed medical imaging scholarship, international Q1 editorial rigor, and operational leadership across university innovation and Egypt’s national AI workforce programs.',
-        ctaLabel: 'Inspect Full Research & Peer Review Dossier',
+          'Combining peer-reviewed medical imaging scholarship, registered copyrights and open research datasets, and operational leadership across university innovation and Egypt’s national AI workforce programs.',
+        ctaLabel: 'Inspect Full Research & Publications Dossier',
         pillars: [
           {
             num: 'I',
-            title: 'Clinical AI & Q1 Scholarship',
+            title: 'Clinical AI & Applied Research',
             detail:
-              '32 peer-reviewed works across IEEE, Springer, Elsevier & MDPI, 2 registered medical AI copyrights, and ORCID-verified Elsevier Q1 peer review service.',
+              '32 peer-reviewed publications + 1 preprint (33 total) across IEEE, Springer, Elsevier & MDPI, 1 Zenodo research dataset, and 2 registered copyrights.',
           },
           {
             num: 'II',
@@ -587,8 +590,8 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
         {
           num: '01',
           path: '/research',
-          title: 'Research & Q1 Review',
-          summary: '32 peer-reviewed works, OpenAlex citation growth, Elsevier Q1 reviews & BibTeX.',
+          title: 'Research & Publications',
+          summary: '32 peer-reviewed publications + 1 preprint (33 total), Zenodo dataset, citations & BibTeX.',
         },
         {
           num: '02',
@@ -663,18 +666,18 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
     research: {
       kicker: 'Chapter 01 · Research, Peer Review & Scholarly Record',
       headline: 'Artificial Intelligence Where Early Diagnosis Matters Most.',
-      lead: 'A decade-long scholarly program spanning 32 peer-reviewed publications (plus one preprint), 264 Google Scholar citations (h-index 8), ORCID-verified Q1 Elsevier peer review service, and two registered intellectual-property rights—progressing from first-author clinical AI studies to senior supervisory leadership across six engineering domains.',
+      lead: 'A decade-long scholarly program spanning 32 peer-reviewed publications + 1 preprint (33 total), 1 research dataset on Zenodo, Google Scholar: 264 citations · h-index 8, OpenAlex: 201 citations · h-index 7 · i10 5, and 2 registered copyrights—progressing from first-author clinical AI studies to senior supervisory leadership across six engineering domains.',
       analytics: {
-        eyebrow: 'Scholarly Bibliometrics · Google Scholar & OpenAlex',
+        eyebrow: 'Scholarly Bibliometrics · Google Scholar & OpenAlex (Separated by Source)',
         title: 'Publication Output, Citation Momentum & Authorship Leadership',
         tabPubs: 'Annual Output (2015–26)',
         tabCites: 'Citation Growth (OpenAlex)',
         tabLeadership: 'Leadership & Publishers',
         scholarLabel: 'Google Scholar Citations',
         hIndexPrefix: 'h-index',
-        openAlexLabel: 'OpenAlex i10-Index',
-        openAlexSub: '201 citations · h-index 7',
-        meanCitednessLabel: '2-Year Mean Citedness',
+        openAlexLabel: 'OpenAlex Citations',
+        openAlexSub: 'h-index 7 · i10 5',
+        meanCitednessLabel: 'OpenAlex 2-Yr Mean',
         meanCitednessSub: '39 (2024) → 63 (2025)',
         authorshipLabel: 'First / Senior Author',
         authorshipSub: 'co-authored',
@@ -701,12 +704,12 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
         partialYear: '(partial year)',
       },
       peerReview: {
-        eyebrow: 'Verified International Editorial Service · ORCID Registry',
-        title: 'International Q1 Journal Peer Review',
+        eyebrow: 'Peer Review Record · ORCID Registry',
+        title: 'Verified Peer Review Service',
         verifyOrcid: 'Verify on ORCID',
         issnPrefix: 'ISSN',
         description:
-          'Independently audited peer review completions recorded on ORCID for Elsevier’s Q1 SCIE engineering journal.',
+          '3 peer reviews for Alexandria Engineering Journal (Elsevier), 2025–2026, verified on ORCID',
         verifiedReviewsLabel: 'Verified Reviews',
         yearPrefix: 'Year',
       },
@@ -764,15 +767,15 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       scholarLink: 'Google Scholar ↗',
       citationsUnit: 'citations',
       doiBtn: 'DOI',
-      ipHeading: 'Registered Intellectual Property',
+      ipHeading: '2 Registered Copyrights',
       inventorsLabel: 'Inventors:',
       serviceHeading: 'Academic Service & Committees',
       serviceItems: [
         {
-          role: 'Verified International Peer Reviewer (Q1)',
-          event: 'Alexandria Engineering Journal — Elsevier (ISSN 1110-0168)',
+          role: 'Peer Reviewer',
+          event: 'Alexandria Engineering Journal (Elsevier, ISSN 1110-0168)',
           period: '2025 – 2026',
-          detail: '3 ORCID-verified peer review completions (2 in 2025, 1 in 2026) for Elsevier’s Q1 SCIE engineering journal.',
+          detail: '3 peer reviews for Alexandria Engineering Journal (Elsevier), 2025–2026, verified on ORCID (2 in 2025, 1 in 2026).',
         },
         {
           role: 'Organizing Committee & Speaker',
@@ -801,7 +804,8 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       ],
       archiveHeading: 'Complete Publication Archive',
       archiveLead:
-        '32 peer-reviewed publications and 1 preprint (2015–2026) with complete co-author credits, authorship leadership markers, sorting controls, and one-click BibTeX export.',
+        '32 peer-reviewed publications + 1 preprint (33 total, 2015–2026) with complete co-author credits, authorship leadership markers, sorting controls, and one-click BibTeX export.',
+      datasetLine: '1 research dataset — Zenodo, 10 December 2026, DOI 10.5281/zenodo.25053041',
       showingPrefix: 'Showing',
       ofWord: 'of',
       yearFilterPrefix: 'Year',
@@ -1078,20 +1082,20 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
     recognition: {
       kicker: 'Chapter 04 · Recognition & Academic Trajectory',
       headline: 'Fourteen Years of Academic Distinction, 2012–2026.',
-      lead: 'Graduating first in her faculty as an undergraduate (Excellent with Honors), Assoc. Prof. Aya Hossam has been repeatedly recognized for scientific publishing excellence, teaching distinction, verified Elsevier Q1 review service, e-learning leadership, and institutional innovation.',
+      lead: 'Graduating first in her faculty as an undergraduate (Excellent with Honors), Assoc. Prof. Aya Hossam has been repeatedly recognized for scientific publishing excellence, teaching distinction, e-learning leadership, and institutional innovation.',
       milestonesHeading: 'Career & Academic Milestones',
       milestones: [
         {
           year: '2026',
-          title: 'National AI Track Leadership, Q1 Peer Review & International Conference Service',
+          title: 'National AI Track Leadership, Peer Review & International Conference Service',
           detail:
-            'Track Head for 210 fellows at MCIT Digilians; Director of CISU Shoubra; ORCID-verified Elsevier Q1 peer reviewer; Organizing Committee member and speaker at the Arab Conference on Energy and AI (Arab League, Cairo).',
+            'Track Head for 210 fellows at MCIT Digilians; Director of CISU Shoubra; Organizing Committee member and speaker at the Arab Conference on Energy and AI (Arab League, Cairo).',
         },
         {
           year: '2025',
-          title: 'Elsevier Q1 Review Service, Faculty Leadership Honor & Global Student Podiums',
+          title: 'Faculty Leadership Honor & Global Student Podiums',
           detail:
-            'Completed verified Q1 peer reviews for Alexandria Engineering Journal; honored by Dean Prof. Dr. Gamal Abdel Aziz for leadership as Director of E-Learning Affairs (July 2025); mentored Rehelper to two international 1st-place finishes.',
+            'Honored by Dean Prof. Dr. Gamal Abdel Aziz for leadership as Director of E-Learning Affairs (July 2025); mentored Rehelper to two international 1st-place finishes.',
         },
         {
           year: '2024',
@@ -1109,7 +1113,7 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
           year: '2019',
           title: 'Ph.D. in Electronics Engineering (Medical AI)',
           detail:
-            'Defended doctoral dissertation “An Intelligent Detection System for Breast Cancer Diagnosis”, establishing a sustained line of 32 peer-reviewed publications and two IP rights.',
+            'Defended doctoral dissertation “An Intelligent Detection System for Breast Cancer Diagnosis”, establishing a sustained line of 32 peer-reviewed publications + 1 preprint (33 total) and 2 registered copyrights.',
         },
         {
           year: '2015',
@@ -1168,8 +1172,8 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
     },
     collaborate: {
       kicker: 'Chapter 05 · Collaborate & Conference Speaker Kit',
-      headline: 'Open to Research Grants, Q1 Peer Review & International Invitations.',
-      lead: 'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed welcomes international research collaborations in medical AI and applied machine learning, postgraduate examination and supervision inquiries, SCIE/Q1 journal review invitations, and keynote speaking engagements.',
+      headline: 'Open to Research Grants, Peer Review & International Invitations.',
+      lead: 'Assoc. Prof. Aya Hossam El-dien Mahmoud Ahmed welcomes international research collaborations in medical AI and applied machine learning, postgraduate examination and supervision inquiries, international journal review invitations, and keynote speaking engagements.',
       pathwaysHeading: 'Direct Collaboration Pathways',
       composeEmail: 'Compose email',
       pathways: [
@@ -1177,7 +1181,7 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
           title: 'International Research & Grant Partnerships',
           subject: 'Research & Grant Collaboration — Medical AI / Applied ML',
           description:
-            'Joint grant proposals (Horizon Europe, DAAD, international clinical consortia), co-authored Q1 journal publications, and medical imaging dataset collaborations.',
+            'Joint grant proposals (Horizon Europe, DAAD, international clinical consortia), co-authored peer-reviewed journal publications, and medical imaging dataset collaborations.',
           promptHint: 'Include your institution, target call or dataset, and proposed research scope.',
         },
         {
@@ -1188,10 +1192,10 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
           promptHint: 'Include degree level, university, research topic, and expected defense timeline.',
         },
         {
-          title: 'Keynotes, Q1 Review & Technical Committees',
+          title: 'Keynotes, Peer Review & Technical Committees',
           subject: 'Invitation: Keynote, Journal Review, TPC, or Advisory',
           description:
-            'Keynote addresses, SCIE/Q1 journal peer review, IEEE/Springer technical program committees, academic innovation-unit design, and national AI curriculum advisory.',
+            'Keynote addresses, international journal peer review, IEEE/Springer technical program committees, academic innovation-unit design, and national AI curriculum advisory.',
           promptHint: 'Include event or journal details, audience profile, and timeline.',
         },
       ],
@@ -1308,7 +1312,7 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
 
   ar: {
     metaDescription:
-      'أ.م.د. آية حسام الدين محمود أحمد، أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا جامعة بنها. أبحاث الذكاء الاصطناعي الطبي للتشخيص المبكر، 32 بحثاً علمياً محكّماً، مُحكّمة دولية في دار إلسيفير، حقّا ملكية فكرية مسجلان، مدير وحدة دعم الإبداع والابتكار، ورئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات بوزارة الاتصالات.',
+      'أ.م.د. آية حسام الدين محمود أحمد، أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا جامعة بنها. أبحاث الذكاء الاصطناعي الطبي للتشخيص المبكر، ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا)، ١ dataset منشورة على Zenodo، وحقّا ملكية فكرية مسجّلان (2 copyrights)، مدير وحدة دعم الإبداع والابتكار، ورئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات بوزارة الاتصالات.',
     nav: {
       brand: 'أ.م.د. آية حسام',
       overview: 'الرئيسية',
@@ -1337,7 +1341,7 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
     },
     routeTitles: {
       '/': 'أ.م.د. آية حسام الدين محمود أحمد · الذكاء الاصطناعي الطبي والريادة الأكاديمية',
-      '/research': 'الإنتاج العلمي والتحكيم الدولي و32 بحثاً محكّماً · أ.م.د. آية حسام',
+      '/research': 'الإنتاج العلمي · ٣٢ بحثًا محكّمًا + ١ preprint · أ.م.د. آية حسام',
       '/innovation': 'قيادة الابتكار ووحدة دعم الإبداع بهندسة شبرا · أ.م.د. آية حسام',
       '/teaching': 'التدريس الأكاديمي والمؤهلات العلمية والخبرات الهندسية · أ.م.د. آية حسام',
       '/recognition': 'الأوسمة والجوائز والمسيرة الأكاديمية (2012–2026) · أ.م.د. آية حسام',
@@ -1380,14 +1384,14 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       launcherLabel: 'المساعد الأكاديمي الذكي',
       launcherTooltip: 'اسأل عن الأبحاث أو الخبرات أو فرص التعاون',
       title: 'المساعد الأكاديمي الذكي',
-      subtitle: 'مرتكز على السيرة الموثّقة و33 عملاً علمياً',
+      subtitle: 'مرتكز على السيرة الموثّقة و٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا)',
       welcomeTitle: 'مرحباً بك، كيف أساعدك؟',
       welcomeBody:
-        'يمكنك الاستفسار عن أبحاث أ.م.د. آية حسام في الذكاء الاصطناعي الطبي، أو الأبحاث الـ 32 المحكّمة والتحكيم الدولي في دار إلسيفير، أو قيادتها لوحدة دعم الإبداع ومسار مبادرة الرواد الرقميون، أو سبل التعاون والمنح.',
+        'يمكنك الاستفسار عن أبحاث أ.م.د. آية حسام في الذكاء الاصطناعي الطبي، وسجلها العلمي البالغ ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا) و١ dataset منشورة على Zenodo، وحقّي الملكية الفكرية (2 copyrights)، أو قيادتها لوحدة دعم الإبداع ومسار مبادرة الرواد الرقميون، أو سبل التعاون والمنح.',
       suggestedHeading: 'أسئلة مقترحة للبدء',
       suggestedPrompts: [
         'لخّص أبرز إنجازاتها في الذكاء الاصطناعي وتشخيص سرطان الثدي',
-        'ما هي أعلى أبحاثها استشهاداً وسجل تحكيمها العلمي الدولي؟',
+        'ما هي أعلى أبحاثها استشهاداً وحقوق الملكية الفكرية المسجّلة؟',
         'حدّثني عن دورها في وحدة دعم الإبداع ومبادرة الرواد الرقميون',
         'كيف يمكن التعاون معها في المنح البحثية أو الإشراف والمؤتمرات؟',
       ],
@@ -1404,10 +1408,10 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       disclaimer: 'تستند جميع الإجابات حصراً إلى السجل الأكاديمي والسيرة الذاتية الموثّقة.',
     },
     home: {
-      kickerItems: ['الهندسة الكهربائية', 'الذكاء الاصطناعي الطبي', 'جامعة بنها', 'تحكيم دولي بالفئة الأولى'],
+      kickerItems: ['الهندسة الكهربائية', 'الذكاء الاصطناعي الطبي', 'جامعة بنها'],
       headline: 'ذكاء اصطناعي طبي يرتقي بالتشخيص المبكر، وريادة أكاديمية وهندسية راسخة الأثر.',
       subheadline:
-        'تقود أ.م.د. آية حسام الدين محمود أحمد أبحاث التعلم الآلي التطبيقي للكشف المبكر عن سرطان الثدي وأمراض الصدر، وتُسهم محكّمةً علميةً دوليةً موثّقة عبر أوركيد في مجلة الإسكندرية للهندسة بدار إلسيفير، إلى جانب إدارتها لوحدة دعم الإبداع والابتكار بهندسة شبرا ورئاستها لمسار الذكاء الاصطناعي التطبيقي وتحليل البيانات بوزارة الاتصالات.',
+        'تقود أ.م.د. آية حسام الدين محمود أحمد أبحاث التعلم الآلي التطبيقي للكشف المبكر عن سرطان الثدي وأمراض الصدر، إلى جانب إدارتها لوحدة دعم الإبداع والابتكار بهندسة شبرا ورئاستها لمسار الذكاء الاصطناعي التطبيقي وتحليل البيانات بوزارة الاتصالات.',
       fullName: 'أ.م.د. آية حسام الدين محمود أحمد',
       since: 'أستاذ مساعد منذ عام 2024',
       secondaryRoles: [
@@ -1421,21 +1425,21 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       idPrefix: 'معرّف أوركيد',
       metrics: [
         {
-          value: '32',
-          label: 'بحثاً دولياً محكّماً',
-          detail: 'بين 2015 و2026 (إضافةً لنسخة بحثية أولية) · 10 كباحث أول و21 كباحث رئيسي ومشرف',
+          value: '32 + 1',
+          label: '٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا)',
+          detail: 'بين 2015 و2026 · 10 كباحث أول و21 كباحث رئيسي ومشرف',
           route: '/research',
         },
         {
           value: '264',
-          label: 'استشهاداً علمياً موثّقاً',
-          detail: 'معامل هيرش 8 على الباحث العلمي من جوجل · ومعدل استشهاد حديث 2.67',
+          label: 'Google Scholar: 264 citations · h-index 8',
+          detail: 'OpenAlex: 201 citations · h-index 7 · i10 5',
           href: 'https://scholar.google.com/citations?user=puCflo4AAAAJ&hl=en',
         },
         {
-          value: '3 + 2',
-          label: 'تحكيم دولي وبراءتا ملكية',
-          detail: '3 تحكيمات موثّقة بمجلة الإسكندرية للهندسة (إلسيفير) وحقّا ملكية فكرية مسجّلان',
+          value: '2',
+          label: 'حقّا ملكية فكرية مسجّلان (2 copyrights)',
+          detail: 'إيداعا 003595 و003596 (سبتمبر 2020) · + ١ dataset على Zenodo',
           route: '/research',
         },
         {
@@ -1445,15 +1449,16 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
           route: '/teaching',
         },
       ],
+      datasetLine: '١ dataset منشورة على Zenodo، ١٠ ديسمبر ٢٠٢٦، DOI 10.5281/zenodo.25053041',
       bioKicker: 'نبذة أكاديمية · الأولى على الكلية عام 2012',
       bioTitle: 'السيرة الأكاديمية والمهنية',
       bioSubtitle:
         'قسم الهندسة الكهربائية · كلية الهندسة بشبرا، جامعة بنها · القاهرة، مصر',
       shortBio:
-        'أ.م.د. آية حسام الدين محمود أحمد أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها. تركز أبحاثها على تطوير أنظمة الذكاء الاصطناعي القابل للتفسير ومعالجة الصور الطبية للتشخيص السريري المبكر، بسجل علمي يضم 32 بحثاً محكّماً في دوريات ومؤتمرات عالمية، وحقّين مسجلين للملكية الفكرية، وتحكيم دولي موثّق في مجلات الفئة الأولى بدار إلسيفير، وأكثر من 264 استشهاداً علمياً.',
+        'أ.م.د. آية حسام الدين محمود أحمد أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها. تركز أبحاثها على تطوير أنظمة الذكاء الاصطناعي القابل للتفسير ومعالجة الصور الطبية للتشخيص السريري المبكر، بسجل علمي يضم ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا)، و١ dataset منشورة على Zenodo، وحقَّي ملكية فكرية مسجّلَين (2 copyrights)، و264 استشهاداً (h-index 8) على Google Scholar.',
       longBio: [
         'وُلدت في القاهرة وتخرجت الأولى على كلية الهندسة بشبرا عام 2012 في تخصص هندسة الاتصالات والإلكترونيات بتقدير امتياز مع مرتبة الشرف (مشروع التخرج: السبورة البيضاء الذكية بتقدير امتياز)، وحصلت على جائزة أفضل طالبة من رئيس جامعة بنها ومن وزير التعليم العالي وجائزة أفضل مهندسة من نقابة المهندسين المصرية. نالت درجة الماجستير عام 2015 في «كفاءة الطاقة لشبكات الاستشعار اللاسلكية» والدكتوراه عام 2019 في «نظام كشف ذكي لتشخيص سرطان الثدي».',
-        'بعد ترقيتها إلى درجة أستاذ مساعد عام 2024، جمعت بين التميز البحثي المعملي والقيادة المؤسسية واسعة النطاق؛ إذ يعكس سجلها المكوّن من 33 عملاً علمياً تدرجاً بحثياً قيادياً واضحاً من باحثة أولى في 10 دراسات تأسيسية (2015–2021) إلى باحثة رئيسية ومشرفة في أكثر من 21 ورقة بحثية متعددة التخصصات (2021–2026). وتتولى حالياً إدارة وحدة دعم الإبداع والابتكار بهندسة شبرا، كما تشارك في مكتب مستشار وزير الاتصالات لتنمية المهارات التكنولوجية وتقود مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في دبلومة الرواد الرقميون لـ 210 متدربين.',
+        'بعد ترقيتها إلى درجة أستاذ مساعد عام 2024، جمعت بين التميز البحثي المعملي والقيادة المؤسسية واسعة النطاق؛ إذ يعكس سجلها المكوّن من ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا) تدرجاً بحثياً قيادياً واضحاً من باحثة أولى في 10 دراسات تأسيسية (2015–2021) إلى باحثة رئيسية ومشرفة في أكثر من 21 ورقة بحثية متعددة التخصصات (2021–2026). وتتولى حالياً إدارة وحدة دعم الإبداع والابتكار بهندسة شبرا، كما تشارك في مكتب مستشار وزير الاتصالات لتنمية المهارات التكنولوجية وتقود مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في دبلومة الرواد الرقميون لـ 210 متدربين.',
       ],
       expandBio: 'قراءة السيرة الأكاديمية الكاملة',
       collapseBio: 'عرض الملخص الموجز',
@@ -1466,26 +1471,26 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
         roles: [
           'مدير وحدة دعم الإبداع والابتكار — كلية الهندسة بشبرا، جامعة بنها',
           'رئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات — دبلومة الرواد الرقميون، وزارة الاتصالات',
-          'مُحكّمة علمية دولية موثّقة عبر أوركيد لمجلة الإسكندرية للهندسة (دار إلسيفير · الفئة الأولى)',
+          '٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا) · حقّا ملكية فكرية مسجّلان (2 copyrights)',
         ],
         copyBtn: 'نسخ البطاقة التعريفية الرسمية',
         copiedBtn: 'تم نسخ البطاقة الرسمية',
         copyHint: 'جاهزة للمؤتمرات واللجان',
         copyText:
-          'أ.م.د. آية حسام الدين محمود أحمد، أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها، تخرجت الأولى على الكلية عام 2012 بتقدير امتياز مع مرتبة الشرف، وحصلت على الماجستير عام 2015 والدكتوراه عام 2019 في أنظمة الذكاء الاصطناعي للتشخيص المبكر لسرطان الثدي. لها 32 بحثاً محكّماً في دوريات ومؤتمرات عالمية وحقّا ملكية فكرية مسجلان وتحكيم دولي موثّق في دار إلسيفير، كما تشغل منصب مدير وحدة دعم الإبداع والابتكار بهندسة شبرا، ورئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في دبلومة الرواد الرقميون بوزارة الاتصالات وتكنولوجيا المعلومات.',
+          'أ.م.د. آية حسام الدين محمود أحمد، أستاذ مساعد بقسم الهندسة الكهربائية بكلية الهندسة بشبرا — جامعة بنها، تخرجت الأولى على الكلية عام 2012 بتقدير امتياز مع مرتبة الشرف، وحصلت على الماجستير عام 2015 والدكتوراه عام 2019 في أنظمة الذكاء الاصطناعي للتشخيص المبكر لسرطان الثدي. لها ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا) و١ dataset منشورة على Zenodo وحقّا ملكية فكرية مسجّلان (2 copyrights)، كما تشغل منصب مدير وحدة دعم الإبداع والابتكار بهندسة شبرا، ورئيس مسار الذكاء الاصطناعي التطبيقي وتحليل البيانات في دبلومة الرواد الرقميون بوزارة الاتصالات وتكنولوجيا المعلومات.',
       },
       executiveBand: {
         eyebrow: 'مرتكزات الأثر العلمي والمؤسسي',
         title: 'من الريادة البحثية في الذكاء الاصطناعي الطبي إلى بناء الكفاءات الهندسية وطنياً.',
         subtitle:
-          'منظومة متكاملة تجمع بين النشر العلمي الرصين والتحكيم في دوريات الفئة الأولى، ورعاية الابتكار الهندسي الطلابي، وتأهيل الكوادر المتخصصة في الذكاء الاصطناعي التطبيقي.',
-        ctaLabel: 'استعراض ملف الأبحاث والتحكيم الدولي كاملاً',
+          'منظومة متكاملة تجمع بين النشر العلمي الرصين وقواعد البيانات البحثية المفتوحة وحقوق الملكية الفكرية، ورعاية الابتكار الهندسي الطلابي، وتأهيل الكوادر المتخصصة في الذكاء الاصطناعي التطبيقي.',
+        ctaLabel: 'استعراض ملف الأبحاث والإنتاج العلمي كاملاً',
         pillars: [
           {
             num: '١',
-            title: 'الذكاء الاصطناعي الطبي والتحكيم الدولي',
+            title: 'الذكاء الاصطناعي الطبي والإنتاج العلمي',
             detail:
-              '32 بحثاً محكّماً لدى كبريات دور النشر العالمية (معهد مهندسي الكهرباء والإلكترونيات، سبرنجر، إلسيفير)، وحقّا ملكية فكرية مسجلان، وسجل تحكيم دولي موثّق.',
+              '٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا) لدى كبريات دور النشر العالمية، و١ dataset منشورة على Zenodo، وحقّا ملكية فكرية مسجّلان (2 copyrights).',
           },
           {
             num: '٢',
@@ -1508,8 +1513,8 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
         {
           num: '01',
           path: '/research',
-          title: 'الأبحاث والتحكيم الدولي',
-          summary: '32 بحثاً محكّماً، تحليلات الاستشهادات، تحكيم دار إلسيفير وتصدير التوثيق المرجعي.',
+          title: 'الأبحاث والإنتاج العلمي',
+          summary: '٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا)، ١ dataset على Zenodo، والمراجعات العلمية.',
         },
         {
           num: '02',
@@ -1582,20 +1587,20 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       ],
     },
     research: {
-      kicker: 'المحور الأول · الإنتاج العلمي والتحكيم الدولي وسجل النشر',
+      kicker: 'المحور الأول · الإنتاج العلمي والمراجعات وسجل النشر',
       headline: 'ذكاء اصطناعي تطبيقي يصنع الفارق في دقة التشخيص الطبي المبكر.',
-      lead: 'مسيرة بحثية ممتدة لأكثر من عقد أثمرت 32 بحثاً دولياً محكّماً ونسخة بحثية أولية، و264 استشهاداً علمياً بمعامل هيرش 8، وسجل تحكيم دولي موثّق لدى دار إلسيفير في دورية من الفئة الأولى، وحقّي ملكية فكرية مسجلين — بتدرج علمي واضح من باحثة أولى إلى باحثة رئيسية ومشرفة عبر ستة محاور هندسية.',
+      lead: 'مسيرة بحثية ممتدة لأكثر من عقد أثمرت ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا)، و١ dataset منشورة على Zenodo، واستشهادات Google Scholar: 264 citations · h-index 8، وOpenAlex: 201 citations · h-index 7 · i10 5، وحقَّي ملكية فكرية مسجّلَين (2 copyrights) — بتدرج علمي واضح من باحثة أولى إلى باحثة رئيسية ومشرفة عبر ستة محاور هندسية.',
       analytics: {
-        eyebrow: 'المؤشرات الببليومترية الموثّقة · الباحث العلمي ومنصة أوبن أليكس',
+        eyebrow: 'المؤشرات الببليومترية الموثّقة · Google Scholar و OpenAlex (مفصولة حسب المصدر)',
         title: 'الإنتاج العلمي وزخم الاستشهادات والريادة البحثية',
         tabPubs: 'الأبحاث السنوية (2015–2026)',
-        tabCites: 'نمو الاستشهادات السنوية',
+        tabCites: 'نمو الاستشهادات (OpenAlex)',
         tabLeadership: 'الريادة البحثية والناشرون',
-        scholarLabel: 'استشهادات الباحث العلمي',
-        hIndexPrefix: 'معامل هيرش',
-        openAlexLabel: 'أبحاث تتجاوز 10 استشهادات',
-        openAlexSub: '201 استشهاد · معامل هيرش 7',
-        meanCitednessLabel: 'معدل الاستشهاد الحديث (سنتان)',
+        scholarLabel: 'Google Scholar · استشهادات',
+        hIndexPrefix: 'h-index',
+        openAlexLabel: 'OpenAlex · استشهادات',
+        openAlexSub: 'h-index 7 · i10 5',
+        meanCitednessLabel: 'متوسط OpenAlex (سنتان)',
         meanCitednessSub: 'قفزة من 39 (2024) إلى 63 (2025)',
         authorshipLabel: 'باحث أول / باحث رئيسي',
         authorshipSub: 'باحث مشارك',
@@ -1622,13 +1627,13 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
         partialYear: '(سنة جارية)',
       },
       peerReview: {
-        eyebrow: 'الخدمة التحريرية والتحكيم الدولي الموثّق · سجل أوركيد',
-        title: 'التحكيم العلمي الدولي في دوريات الفئة الأولى',
-        verifyOrcid: 'التحقق عبر سجل أوركيد',
-        issnPrefix: 'الرقم المعياري',
+        eyebrow: 'سجل المراجعات العلمية · ORCID',
+        title: 'المراجعات العلمية الموثّقة',
+        verifyOrcid: 'التحقق عبر ORCID',
+        issnPrefix: 'ISSN',
         description:
-          'تحكيمات علمية مدقّقة وموثّقة رسمياً عبر سجل معرّف الباحثين الدولي لصالح مجلة هندسية دولية مصنّفة ضمن الفئة الأولى العالمية لدى دار النشر إلسيفير.',
-        verifiedReviewsLabel: 'تحكيمات موثّقة',
+          '٣ مراجعات لصالح Alexandria Engineering Journal (Elsevier)، ٢٠٢٥–٢٠٢٦، موثّقة على ORCID',
+        verifiedReviewsLabel: 'مراجعات موثّقة',
         yearPrefix: 'عام',
       },
       pillarsHeading: 'المحاور البحثية الرئيسية',
@@ -1685,15 +1690,15 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       scholarLink: 'الباحث العلمي من جوجل ↗',
       citationsUnit: 'استشهاد',
       doiBtn: 'الرابط المرجعي',
-      ipHeading: 'حقوق الملكية الفكرية المسجلة',
+      ipHeading: 'حقّا ملكية فكرية مسجّلان (2 copyrights)',
       inventorsLabel: 'المبتكرون:',
       serviceHeading: 'الخدمة الأكاديمية واللجان العلمية',
       serviceItems: [
         {
-          role: 'مُحكّمة دولية موثّقة بالفئة الأولى',
-          event: 'مجلة الإسكندرية للهندسة — دار النشر الدولية إلسيفير',
+          role: 'مراجعة علمية',
+          event: 'Alexandria Engineering Journal (Elsevier)',
           period: '2025 – 2026',
-          detail: '3 تحكيمات علمية موثّقة عبر سجل أوركيد (تحكيمان في 2025 وتحكيم في 2026) لمجلة دولية مصنفة بالفئة الأولى.',
+          detail: '٣ مراجعات لصالح Alexandria Engineering Journal (Elsevier)، ٢٠٢٥–٢٠٢٦، موثّقة على ORCID.',
         },
         {
           role: 'عضو اللجنة التنظيمية ومتحدثة',
@@ -1722,7 +1727,8 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
       ],
       archiveHeading: 'السجل الكامل للأبحاث والمنشورات العلمية',
       archiveLead:
-        '32 بحثاً دولياً محكّماً ونسخة بحثية أولية (2015–2026) مع قوائم الباحثين المشاركين، وتوضيح الدور البحثي، وخيارات الفرز، وتصدير الاستشهاد المرجعي بضغطة واحدة.',
+        '٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا، 2015–2026) مع قوائم الباحثين المشاركين، وتوضيح الدور البحثي، وخيارات الفرز، وتصدير الاستشهاد المرجعي بضغطة واحدة.',
+      datasetLine: '١ dataset منشورة على Zenodo، ١٠ ديسمبر ٢٠٢٦، DOI 10.5281/zenodo.25053041',
       showingPrefix: 'عرض',
       ofWord: 'من إجمالي',
       yearFilterPrefix: 'عام',
@@ -1999,20 +2005,20 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
     recognition: {
       kicker: 'المحور الرابع · الأوسمة والجوائز والمسيرة الأكاديمية',
       headline: 'أربعة عشر عاماً من التفوق الأكاديمي والتميّز البحثي (2012–2026).',
-      lead: 'منذ تخرجها الأولى على كلية الهندسة بشبرا بتقدير امتياز مع مرتبة الشرف، نالت أ.م.د. آية حسام سلسلة متصلة من التكريمات المؤسسية في التميز البحثي والنشر الدولي، وجودة التدريس، والتحكيم العلمي الدولي بدار إلسيفير، وقيادة التعليم الإلكتروني والابتكار الجامعي.',
+      lead: 'منذ تخرجها الأولى على كلية الهندسة بشبرا بتقدير امتياز مع مرتبة الشرف، نالت أ.م.د. آية حسام سلسلة متصلة من التكريمات المؤسسية في التميز البحثي والنشر الدولي، وجودة التدريس، وقيادة التعليم الإلكتروني والابتكار الجامعي.',
       milestonesHeading: 'أبرز المحطات الأكاديمية والقيادية',
       milestones: [
         {
           year: '2026',
-          title: 'قيادة المسار الوطني للذكاء الاصطناعي والتحكيم الدولي والمؤتمرات العربية',
+          title: 'قيادة المسار الوطني للذكاء الاصطناعي والمؤتمرات العربية',
           detail:
-            'رئيس مسار لـ 210 متدربين في مبادرة الرواد الرقميون بوزارة الاتصالات، مدير وحدة دعم الإبداع والابتكار بهندسة شبرا، مُحكّمة دولية موثّقة لدى دار إلسيفير، وعضو اللجنة التنظيمية ومتحدثة في المؤتمر العربي للطاقة والذكاء الاصطناعي بجامعة الدول العربية.',
+            'رئيس مسار لـ 210 متدربين في مبادرة الرواد الرقميون بوزارة الاتصالات، مدير وحدة دعم الإبداع والابتكار بهندسة شبرا، وعضو اللجنة التنظيمية ومتحدثة في المؤتمر العربي للطاقة والذكاء الاصطناعي بجامعة الدول العربية.',
         },
         {
           year: '2025',
-          title: 'التحكيم الدولي وتكريم عميد الكلية ومنصات التتويج العالمية',
+          title: 'تكريم عميد الكلية ومنصات التتويج العالمية',
           detail:
-            'إتمام تحكيمات علمية موثّقة لمجلة الإسكندرية للهندسة، والتكريم بشهادة تقدير من عميد الكلية أ.د. جمال عبد العزيز عن قيادة التعليم الإلكتروني في يوليو 2025، وفوز الفريق الطلابي بالمركز الأول دولياً مرتين.',
+            'التكريم بشهادة تقدير من عميد الكلية أ.د. جمال عبد العزيز عن قيادة التعليم الإلكتروني في يوليو 2025، وفوز الفريق الطلابي بالمركز الأول دولياً مرتين.',
         },
         {
           year: '2024',
@@ -2030,7 +2036,7 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
           year: '2019',
           title: 'درجة الدكتوراه في هندسة الإلكترونيات (الذكاء الاصطناعي الطبي)',
           detail:
-            'مناقشة رسالة الدكتوراه حول نظام الكشف الذكي لسرطان الثدي، مما أسّس لسجل بحثي يضم 32 بحثاً محكّماً وحقّي ملكية فكرية.',
+            'مناقشة رسالة الدكتوراه حول نظام الكشف الذكي لسرطان الثدي، مما أسّس لسجل بحثي يضم ٣٢ بحثًا محكّمًا + ١ preprint (٣٣ إجمالًا) وحقَّي ملكية فكرية مسجّلَين (2 copyrights).',
         },
         {
           year: '2015',
@@ -2089,7 +2095,7 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
     collaborate: {
       kicker: 'المحور الخامس · الشراكات العلمية والملف التعريفي للمؤتمرات',
       headline: 'آفاق التعاون البحثي والشراكات الدولية والتحكيم الأكاديمي.',
-      lead: 'تُرحّب أ.م.د. آية حسام الدين محمود أحمد بمقترحات التعاون البحثي والمشروعات المموّلة دولياً في الذكاء الاصطناعي الطبي والتعلم الآلي التطبيقي، وطلبات الإشراف والتحكيم الخارجي للرسائل العلمية، ودعوات التحكيم في دوريات الفئة الأولى، والمشاركة متحدثاً رئيسياً في المؤتمرات واللجان العلمية.',
+      lead: 'تُرحّب أ.م.د. آية حسام الدين محمود أحمد بمقترحات التعاون البحثي والمشروعات المموّلة دولياً في الذكاء الاصطناعي الطبي والتعلم الآلي التطبيقي، وطلبات الإشراف والتحكيم الخارجي للرسائل العلمية، ودعوات التحكيم العلمي في الدوريات الدولية، والمشاركة متحدثاً رئيسياً في المؤتمرات واللجان العلمية.',
       pathwaysHeading: 'مسارات التواصل والتعاون الأكاديمي المباشر',
       composeEmail: 'مراسلة رسمية عبر البريد',
       pathways: [
@@ -2097,7 +2103,7 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
           title: 'الشراكات البحثية الدولية والمشروعات المموّلة',
           subject: 'تعاون بحثي ومنح دولية — الذكاء الاصطناعي الطبي',
           description:
-            'إعداد مقترحات المنح البحثية المشتركة مع الجامعات والهيئات الدولية والمراكز السريرية، والنشر المشترك في دوريات الفئة الأولى، والتعاون في دراسات الصور الطبية.',
+            'إعداد مقترحات المنح البحثية المشتركة مع الجامعات والهيئات الدولية والمراكز السريرية، والنشر العلمي المشترك في الدوريات المحكّمة، والتعاون في دراسات الصور الطبية.',
           promptHint: 'يُرجى توضيح الجهة العلمية والمنحة المستهدفة أو نطاق البحث المقترح.',
         },
         {
@@ -2111,7 +2117,7 @@ export const TRANSLATIONS: Record<Language, BilingualUI> = {
           title: 'المتحدثون الرئيسيون والتحكيم الدولي واللجان العلمية',
           subject: 'دعوة متحدث رئيسي أو تحكيم علمي أو عضوية لجنة علمية',
           description:
-            'إلقاء الكلمات الرئيسية في المؤتمرات، والتحكيم العلمي لدوريات الفئة الأولى، وعضوية اللجان الفنية للمؤتمرات الدولية، والاستشارات الأكاديمية لوحدات الابتكار وبرامج الذكاء الاصطناعي.',
+            'إلقاء الكلمات الرئيسية في المؤتمرات، والتحكيم العلمي للدوريات الدولية المحكّمة، وعضوية اللجان الفنية للمؤتمرات الدولية، والاستشارات الأكاديمية لوحدات الابتكار وبرامج الذكاء الاصطناعي.',
           promptHint: 'يُرجى ذكر اسم المؤتمر أو الدورية وطبيعة المشاركة والتاريخ المقترح.',
         },
       ],
